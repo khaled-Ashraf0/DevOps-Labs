@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auric – Shop the pieces you’ll keep</title>
+<meta name="description" content="Auric is the shopping app for watches, bags, fragrance and tech worth owning. Fast delivery, secure checkout, easy returns.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000; --coal:#151515; --line:#2e2a1c;
+  --gold:#d4af37; --gold-soft:#ecd58f; --gold-deep:#9c7a14;
+  --ink:#f4efe2; --muted:#b5ad98;
+  --display:"Bodoni Moda","Didot","Times New Roman",serif;
+  --body:"Manrope","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+.wrap{width:min(1120px,100% - 3rem);margin-inline:auto}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font:700 1.7rem var(--display);color:var(--gold);letter-spacing:.02em}
+.nav ul{display:flex;gap:2rem;list-style:none;font-size:.95rem;color:var(--muted)}
+.nav ul a:hover{color:var(--gold-soft)}
+.btn{display:inline-block;padding:.85rem 1.6rem;border-radius:999px;font-weight:700;font-size:.95rem;border:1.5px solid var(--gold);transition:background .2s,color .2s}
+.btn.solid{background:var(--gold);color:var(--black)}
+.btn.solid:hover{background:var(--gold-soft)}
+.btn.ghost{color:var(--gold)}
+.btn.ghost:hover{background:var(--gold);color:var(--black)}
+
+/* hero */
+.hero{padding:5rem 0 6rem;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+h1{font:700 clamp(2.6rem,5.6vw,4.6rem)/1.05 var(--display);color:var(--ink);margin-bottom:1.5rem}
+.hero p.lead{max-width:34rem;color:var(--muted);font-size:1.2rem;margin-bottom:2.2rem}
+.cta{display:flex;gap:1rem;flex-wrap:wrap}
+.perks{margin-top:2.5rem;display:flex;gap:1.75rem;flex-wrap:wrap;color:var(--muted);font-size:.95rem}
+.perks span{display:flex;align-items:center;gap:.5rem}
+.perks i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+
+/* phone mock-up */
+.stage{display:flex;justify-content:center;position:relative}
+.stage::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid var(--gold-deep);top:50%;left:50%;transform:translate(-50%,-50%)}
+.phone{position:relative;width:280px;border:2px solid var(--gold);border-radius:38px;padding:14px;background:var(--black);box-shadow:0 0 0 8px #0c0a03,0 30px 80px rgba(212,175,55,.18);animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.screen{background:var(--coal);border-radius:26px;padding:16px;min-height:480px}
+.search{background:#000;border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;font-size:.8rem;color:var(--muted);margin-bottom:14px}
+.feature{border-radius:20px;background:radial-gradient(circle at 30% 20%,#2a2308,#0b0904);border:1px solid var(--line);padding:18px;text-align:center}
+.watch{width:120px;height:120px;margin:4px auto 12px;border-radius:50%;background:conic-gradient(from 30deg,var(--gold-deep),var(--gold-soft),var(--gold),var(--gold-deep));display:grid;place-items:center}
+.watch::before{content:"";width:92px;height:92px;border-radius:50%;background:#050505;border:2px solid #000;box-shadow:inset 0 0 0 2px var(--gold-deep)}
+.watch::after{content:"";position:absolute;width:3px;height:34px;background:var(--gold-soft);transform:translateY(-14px) rotate(25deg);transform-origin:bottom;border-radius:2px}
+.feature b{display:block;font:700 1rem var(--display)}
+.feature small{color:var(--muted)}
+.price{margin-top:6px;color:var(--gold);font-weight:700}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tile{height:84px;border-radius:16px;border:1px solid var(--line);padding:10px;font-size:.75rem;color:var(--muted);display:flex;flex-direction:column;justify-content:flex-end}
+.tile:nth-child(1){background:linear-gradient(160deg,#241d06,#0a0a0a)}
+.tile:nth-child(2){background:linear-gradient(160deg,#171717,#0a0a0a)}
+.tile em{font-style:normal;color:var(--gold-soft);font-weight:700}
+.add{margin-top:12px;background:var(--gold);color:#000;border-radius:999px;text-align:center;padding:.6rem;font-weight:700;font-size:.85rem}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+
+/* sections */
+section{padding:5.5rem 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(2rem,3.6vw,2.9rem)/1.12 var(--display);margin-bottom:1rem}
+.sub{color:var(--muted);max-width:36rem;margin-bottom:3rem}
+
+.cats{list-style:none}
+.cats li{display:flex;justify-content:space-between;align-items:baseline;padding:1.4rem 0;border-bottom:1px solid var(--line);transition:padding .25s}
+.cats li:first-child{border-top:1px solid var(--line)}
+.cats li:hover{padding-left:1rem}
+.cats a{font:500 clamp(1.6rem,3.4vw,2.6rem) var(--display)}
+.cats li:hover a{color:var(--gold)}
+.cats span{color:var(--muted);font-size:.95rem}
+
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem}
+.why svg{width:52px;height:52px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:1.2rem}
+.why h3{font:700 1.4rem var(--display);margin-bottom:.5rem}
+.why p{color:var(--muted)}
+
+.get{background:var(--gold);color:#000;border-top:0}
+.get .wrap{display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+.get h2{margin:0;max-width:30rem}
+.get .btn{background:#000;color:var(--gold);border-color:#000}
+.get .btn:hover{background:#1c1c1c}
+
+footer{padding:3rem 0;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+footer nav{display:flex;gap:1.5rem}
+footer a:hover{color:var(--gold-soft)}
+
+@media (max-width:860px){
+  .nav ul{display:none}
+  .hero{padding:3rem 0 4rem}
+  .hero .wrap{grid-template-columns:1fr}
+  .stage{margin-top:2rem}
+  .why{grid-template-columns:1fr;gap:2.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .phone{animation:none}.cats li{transition:none}html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Auric home">Auric</a>
+    <ul>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#why">Why Auric</a></li>
+      <li><a href="#app">Get the app</a></li>
+    </ul>
+    <a class="btn ghost" href="#app">Sign in</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Shop the pieces you’ll keep.</h1>
+        <p class="lead">Auric brings watches, bags, fragrance and tech worth owning into one fast, secure app. Browse, pay and track your order in a few taps.</p>
+        <div class="cta">
+          <a class="btn solid" href="#app">Get the app</a>
+          <a class="btn ghost" href="#shop">Browse the store</a>
+        </div>
+        <div class="perks">
+          <span><i></i>Free delivery over $75</span>
+          <span><i></i>30-day returns</span>
+          <span><i></i>Secure checkout</span>
+        </div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <div class="search">Search watches, bags, tech</div>
+            <div class="feature">
+              <div class="watch"></div>
+              <b>Meridian Chronograph</b>
+              <small>Gold-plated steel</small>
+              <div class="price">$289.00</div>
+            </div>
+            <div class="tiles">
+              <div class="tile">Leather tote<em>$164</em></div>
+              <div class="tile">Oud parfum<em>$92</em></div>
+            </div>
+            <div class="add">Add to cart</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="shop">
+    <div class="wrap">
+      <h2>Find what you’re looking for</h2>
+      <p class="sub">Five departments, each edited by hand. Pick one to start browsing.</p>
+      <ul class="cats">
+        <li><a href="#app">Watches</a><span>240 items</span></li>
+        <li><a href="#app">Bags</a><span>180 items</span></li>
+        <li><a href="#app">Fragrance</a><span>95 items</span></li>
+        <li><a href="#app">Tech</a><span>310 items</span></li>
+        <li><a href="#app">Home</a><span>150 items</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <h2>Built to make buying easy</h2>
+      <p class="sub">Everything between “add to cart” and your front door is handled for you.</p>
+      <div class="why">
+        <div>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12h26v22H4zM30 20h9l5 6v8H30zM14 38a4 4 0 1 0 0-.1M36 38a4 4 0 1 0 0-.1"/></svg>
+          <h3>Delivery that keeps up</h3>
+          <p>Most orders arrive in two days. Live tracking shows exactly where your parcel is.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10zM17 24l5 5 9-10"/></svg>
+          <h3>Pay with confidence</h3>
+          <p>Cards, wallets and bank transfer are encrypted end to end. We never store your full card number.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 18a16 16 0 0 1 28 2M38 30a16 16 0 0 1-28-2M36 10v10H26M12 38V28h10"/></svg>
+          <h3>Returns without the hassle</h3>
+          <p>Change your mind within 30 days and we’ll collect the item for free.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="get" id="app">
+    <div class="wrap">
+      <h2>Your cart is waiting. Download Auric today.</h2>
+      <div class="cta">
+        <a class="btn" href="#">Download for iPhone</a>
+        <a class="btn" href="#">Download for Android</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Auric. All rights reserved.</span>
+    <nav aria-label="Footer">
+      <a href="#">Help</a><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Privacy</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
+
