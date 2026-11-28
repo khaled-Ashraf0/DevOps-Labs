@@ -61,21 +61,3 @@ curl http://localhost:9000
 docker logs my-flask
 ```
 ![Task 4 Output](screenshots/task4.png)
-docker run -d --name new-nginx -p 8086:80 my-nginx:v1
-curl http://localhost:8086
-```
-![Task 3 Output](screenshots/task3.png)
-
----
-
-## Task 4: Containerizing a Python Flask App
-Packaged a Python Flask application into a container image and exposed it on host port `9000`.
-
-```bash
-cd my-portfolio/docker
-docker build -t flask-app:v1 .
-docker run -d --name my-flask -p 9000:8080 flask-app:v1
-curl http://localhost:9000
-docker logs my-flask
-```
-![Task 4 Output](screenshots/task4.png)
