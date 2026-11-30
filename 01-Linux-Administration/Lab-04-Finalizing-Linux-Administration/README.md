@@ -271,6 +271,8 @@ id other
 
 > **Recording note:** The Actual Behavior column preserves the results already recorded in this repository. Re-run the five tests and update these cells if your own observed output differs. The assignment sheet asks for actual observations; do not report an expected result as an actual result without executing the command.
 
+> **Firewall verification note:** Connecting to `localhost` verifies the SSH listener and account authentication, but it does not prove that the firewall permits inbound traffic through the network interface. From a second VM or another host, test `ssh -p 2223 audit-lead@SERVER_IP` to verify the network path and firewall rule as well.
+
 To run the tests interactively, switch to the relevant account and then execute the command without adding `sudo` unless the test itself includes it:
 
 ```bash
