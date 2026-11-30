@@ -1,51 +1,179 @@
-# Lab 08: Docker & Docker Compose
+# Lab 08: Multi-Container Applications with Docker Compose
 
-## 1. Basic Docker Compose: Apache & MongoDB (`apache-mongo-compose`)
-- **Files:** [`apache-mongo-compose/docker-compose.yml`](apache-mongo-compose/docker-compose.yml)
-- **Summary:** Running multi-service containers (`httpd` and `mongo`) on port `8085` with `restart: always`.
+This lab contains six Compose exercises. Each project lives in its own directory and can be started independently.
 
-![Task 1 Output](screenshots/compose-config.png)
+## Prerequisites
 
----
+- Docker Engine
+- Docker Compose plugin (`docker compose`)
+- Host ports used by these labs must be available
+- Copy each `.env.example` to `.env` where required; never commit real credentials
 
-## 2. PostgreSQL & Adminer (`adminer-compose`)
-- **Files:** [`adminer-compose/docker-compose.yml`](adminer-compose/docker-compose.yml)
-- **Summary:** Deploying PostgreSQL alongside **Adminer** on port `8090` with persistent storage and SQL query execution.
+> These examples are for local learning. The sample credentials in `.env.example` are placeholders for disposable labs, not production secrets. Images use explicit major/minor tags where practical; review the upstream image lifecycle before using them in real deployments.
 
-![Task 2 Output](screenshots/wordpress.png)
+## 1. Apache and MongoDB
 
----
+**Directory:** `apache-mongo-compose/`
 
-## 3. MySQL & phpMyAdmin (`adminer-compose/php-compose`)
-- **Files:** [`adminer-compose/php-compose/docker-compose.yml`](adminer-compose/php-compose/docker-compose.yml)
-- **Summary:** Connecting a MySQL database container with **phpMyAdmin** on port `8082` over a custom bridge network.
+This stack runs an Apache HTTP server on host port 8085 and a MongoDB service with a named data volume. MongoDB is not published to the host in this exercise; the containers communicate on the Compose network.
 
-![Task 3 Output](screenshots/php.png)
+```bash
+cd apache-mongo-compose
+cp .env.example .env
+docker compose config
+docker compose up -d
+docker compose ps
+curl -I http://localhost:8085
+docker compose logs --tail=50
+```
 
----
+![Apache and MongoDB compose output](screenshots/compose-config.png)
 
-## 4. Custom Flask Image (`flask_app`)
-- **Files:** [`flask_app/`](flask_app/) (`Dockerfile`, `app.py`, `requirements.txt`)
-- **Summary:** Containerizing a Python Flask application using a custom `Dockerfile` (`python:3.12-alpine`) exposed on port `7070`.
+## 2. PostgreSQL and Adminer
 
-![Task 4 Output](screenshots/snior.png)
+**Directory:** `adminer-compose/`
 
----
+PostgreSQL stores its data in a named volume. Adminer is available at `http://localhost:8090` and is configured to use the Compose service name `db` as its database server.
 
-## 5. WordPress & MariaDB (`wp-compose`)
-- **Files:** [`wp-compose/`](wp-compose/) (`docker-compose.yml`, `.env.example`)
-- **Summary:** Multi-container deployment using `.env` variables, `depends_on`, and `restart: unless-stopped` on port `8092`.
+```bash
+cd adminer-compose
+cp .env.example .env
+docker compose config
+docker compose up -d
+docker compose ps
+```
 
-![Task 5 Output](screenshots/Screenshot%202026-11-30%20201351.png)
+Adminer login values:
 
----
+- System: PostgreSQL
+- Server: `db`
+- Username: value of `POSTGRES_USER` in `.env`
+- Password: value of `POSTGRES_PASSWORD` in `.env`
+- Database: value of `POSTGRES_DB` in `.env`
 
-## 6. Flask & Redis Visit Counter (`flask-redis`)
-- **Files:** [`flask-redis/`](flask-redis/) (`docker-compose.yml`, `Dockerfile`, `app.py`, `requirements.txt`)
-- **Summary:** Persistent state management using Redis AOF (`--appendonly yes`) and a named volume (`redis_data`) on port `9000`.
+Open [http://localhost:8090](http://localhost:8090).
 
-### Visit Counter (`/`)
-![Task 6 Counter](screenshots/counter-page.png)
+## 3. MySQL and phpMyAdmin
 
-### Counter Reset (`/reset`)
-![Task 6 Reset](screenshots/reset.png)
+**Directory:** `adminer-compose/php-compose/`
+
+This stack runs MySQL with persistent storage and phpMyAdmin on host port 8082.
+
+```bash
+cd adminer-compose/php-compose
+cp .env.example .env
+docker compose config
+docker compose up -d
+docker compose ps
+```
+
+Open [http://localhost:8082](http://localhost:8082). Use `mysql` as the server name and the database credentials from the local `.env` file.
+
+## 4. Custom Flask Image
+
+**Directory:** `flask_app/`
+
+The Flask application listens on container port 8000. The example publishes it on host port 7070.
+
+```bash
+cd flask_app
+docker build -t senior-flask:v1 .
+docker rm -f senior-flask 2>/dev/null || true
+docker run -d --name senior-flask -p 7070:8000 senior-flask:v1
+
+curl -i http://localhost:7070
+curl -i http://localhost:7070/about
+docker logs senior-flask
+```
+
+![Flask application output](screenshots/snior.png)
+
+## 5. WordPress and MariaDB
+
+**Directory:** `wp-compose/`
+
+The stack uses environment variables, a MariaDB health check, and named volumes for both database and WordPress files. The application is published on host port 8092.
+
+```bash
+cd wp-compose
+cp .env.example .env
+docker compose config
+docker compose up -d
+docker compose ps
+docker compose logs --tail=100
+```
+
+Open [http://localhost:8092](http://localhost:8092) and complete the WordPress setup.
+
+![WordPress output](screenshots/Screenshot%202026-11-30%20201351.png)
+
+## 6. Flask and Redis Visit Counter
+
+**Directory:** `flask-redis/`
+
+A Flask application uses Redis to store a visit counter. Redis persistence is enabled with append-only file (AOF) mode and a named volume. Redis is checked for readiness before the web service starts.
+
+```bash
+cd flask-redis
+docker compose config
+docker compose up -d --build
+docker compose ps
+```
+
+Open [http://localhost:9000](http://localhost:9000) to increment the counter.
+
+Reset the counter with an HTTP POST request:
+
+```bash
+curl -X POST http://localhost:9000/reset
+```
+
+Health check:
+
+```bash
+curl -i http://localhost:9000/health
+```
+
+### Visit Counter
+
+![Visit counter](screenshots/counter-page.png)
+
+### Reset Response
+
+![Counter reset](screenshots/reset.png)
+
+## Operational Commands
+
+Run these commands from the relevant project directory:
+
+```bash
+# Validate Compose configuration without starting containers
+docker compose config
+
+# Inspect service and container status
+docker compose ps
+
+# Follow service logs
+docker compose logs -f
+
+# Stop and remove containers and the project network
+docker compose down
+```
+
+To remove named volumes too, use `docker compose down -v`. **This permanently deletes the lab's persisted database or Redis data**, so use it only when you intentionally want a clean reset.
+
+## Common Troubleshooting
+
+- **Port is already allocated:** Change the host side of the port mapping or stop the process/container already using that port.
+- **Database UI cannot connect:** Use the Compose service name (for example, `db` or `mysql`) as the database hostname, not `localhost`.
+- **Environment variable warning:** Ensure you copied `.env.example` to `.env` in the project directory and populated the required values.
+- **Database is still starting:** Check `docker compose ps` and `docker compose logs db`; health checks may need time to pass.
+- **Data disappeared:** Check whether `docker compose down -v` was used. Named volumes are removed by that command.
+
+## What I Learned
+
+- How Compose creates a project network and starts related services.
+- How service names provide stable DNS names within a Compose project.
+- How to persist application and database state with named volumes.
+- How to use health checks and dependency conditions.
+- How to separate local configuration from committed example configuration.
