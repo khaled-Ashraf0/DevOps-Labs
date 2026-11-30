@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+shopt -s nullglob
+
+files=( *.txt )
+
+if (( ${#files[@]} == 0 )); then
+    printf 'No .txt files found in: %s\n' "$PWD"
+    exit 0
+fi
+
+for file in "${files[@]}"; do
+    [[ -f "$file" ]] || continue
+    backup="${file}.bak"
+    cp -- "$file" "$backup"
+    printf 'Backed up: %s -> %s\n' "$file" "$backup"
+done
