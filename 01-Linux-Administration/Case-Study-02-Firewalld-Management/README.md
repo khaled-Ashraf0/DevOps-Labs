@@ -26,7 +26,26 @@ First inspect the current firewall state:
 sudo ufw status verbose
 ```
 
-If you are intentionally switching from UFW to firewalld, do so only in a disposable VM or with console access. Avoid managing the same host firewall policy through two tools at the same time. Then install and start firewalld:
+If UFW is installed and active, inspect its current policy first:
+
+```bash
+sudo ufw status verbose
+```
+
+If you are intentionally switching from UFW to firewalld, do so only in a disposable VM or with console access. Before disabling UFW on a remote host, explicitly allow the SSH port currently used for administration. For example, if the current connection uses port 22:
+
+```bash
+sudo ufw allow OpenSSH
+```
+
+If your current SSH connection uses a custom port, allow that exact TCP port instead. After confirming the access rule and arranging console recovery, disable UFW:
+
+```bash
+sudo ufw disable
+sudo systemctl disable --now ufw
+```
+
+Then install and start firewalld:
 
 ```bash
 sudo apt update
