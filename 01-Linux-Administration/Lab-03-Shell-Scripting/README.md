@@ -1,192 +1,110 @@
-# Lab 03: Deep on Shell Scripting (Bash)
+# Lab 03: Bash Scripting Fundamentals
 
-Practical Bash scripting exercises covering user input handling, conditional logic (`if/else`), `for` loops for automated file backups, arithmetic functions, package installation verification, and system monitoring.
+A set of practical Bash exercises covering interactive input, validation, conditional logic, loops, functions, package installation checks, and system information.
 
----
+## Environment and Prerequisites
 
-## Problem 1: User Input & Formatting (`greeting.sh`)
+- Bash on Linux
+- Ubuntu/Debian for the APT package-management exercise
+- `sudo` access for installing packages
 
-Prompts the user for their name and city, then prints a formatted welcome message.
+The executable scripts are stored in this directory so they can be reviewed and run directly.
 
-**1. Create the script file:**
-```bash
-vim greeting.sh
-```
+## Problem 1: User Input and Formatting — `greeting.sh`
 
-**2. Script content:**
-```bash
-#!/bin/bash
-read -p "Enter your name: " name
-read -p "Enter your city: " city
+Prompts for a name and city, then displays a formatted greeting.
 
-echo "Hello $name, welcome to$city!"
-```
-
-**3. Set permissions & run:**
 ```bash
 chmod +x greeting.sh
 ./greeting.sh
 ```
 
-![Greeting Script Output](./greating.png)
+![Greeting script output](./greating.png)
 
----
+## Problem 2: Conditional Statements — `vote_check.sh`
 
-## Problem 2: Conditional Statements (`vote_check.sh`)
+Reads an age, validates that it is a non-negative integer, and checks whether it is at least 18.
 
-Evaluates user age using `if/else` comparison operators to determine voting eligibility.
-
-**1. Create the script file:**
-```bash
-vim vote_check.sh
-```
-
-**2. Script content:**
-```bash
-#!/bin/bash
-read -p "Enter your age: " age
-
-if [ "$age" -ge 18 ]; then
-    echo "You are eligible to vote."
-else
-    echo "You are not eligible to vote yet."
-fi
-```
-
-**3. Set permissions & run:**
 ```bash
 chmod +x vote_check.sh
 ./vote_check.sh
 ```
 
-![Vote Check Script Output](./vote.png)
+![Vote check output](./vote.png)
 
----
+## Problem 3: Loops and File Management — `mybackup`
 
-## Problem 3: Loops & File Management (`mybackup`)
+Copies every `.txt` file in the current directory to a corresponding `.txt.bak` file. The script safely handles the case where no matching text files exist.
 
-Iterates over all `.txt` files in the current working directory and creates `.bak` backup copies safely.
-
-**1. Create the script file:**
-```bash
-vim mybackup
-```
-
-**2. Script content:**
-```bash
-#!/bin/bash
-for file in *.txt; do
-    if [ -f "$file" ]; then
-        cp "$file" "${file}.bak"
-        echo "Backed up: $file ->${file}.bak"
-    fi
-done
-```
-
-**3. Set permissions & run:**
 ```bash
 chmod +x mybackup
 ./mybackup
 ```
 
-![Backup Loop Script Output](./file.png)
+Run it from a disposable test directory containing text files so the created backup copies are easy to inspect.
 
----
+![Backup loop output](./file.png)
 
-## Problem 4: Functions & Arithmetic Operations (`multiply.sh`)
+## Problem 4: Functions and Arithmetic — `multiply.sh`
 
-Passes two user-supplied integers as arguments to a Bash function that computes and prints their product.
+Reads two integers and passes them to a Bash function that prints their product.
 
-**1. Create the script file:**
-```bash
-vim multiply.sh
-```
-
-**2. Script content:**
-```bash
-#!/bin/bash
-multiply() {
-    local result=$(( $1 * $2 ))
-    echo "The product of $1 and $2 is:$result"
-}
-
-read -p "Enter first number: " num1
-read -p "Enter second number: " num2
-
-multiply "$num1" "$num2"
-```
-
-**3. Set permissions & run:**
 ```bash
 chmod +x multiply.sh
 ./multiply.sh
 ```
 
-![Multiply Function Script Output](./multiply.png)
+![Multiply function output](./multiply.png)
 
----
+## Problem 5: Package Management — `install_pkg.sh`
 
-## Problem 5: Package Management & Service Verification (`install_pkg.sh`)
+Installs the `tree` package using APT and reports its installed package version. This exercise is intended for Ubuntu/Debian.
 
-Installs a target package (`tree`), checks the exit status (`$?`), and verifies the installed version.
-
-**1. Create the script file:**
-```bash
-vim install_pkg.sh
-```
-
-**2. Script content:**
-```bash
-#!/bin/bash
-PKG="tree"
-
-sudo apt update -y && sudo apt install -y "$PKG"
-
-if [ $? -eq 0 ]; then
-    echo "$PKG installed successfully."
-    $PKG --version
-else
-    echo "Failed to install $PKG."
-    exit 1
-fi
-```
-
-**3. Set permissions & run:**
 ```bash
 chmod +x install_pkg.sh
 ./install_pkg.sh
 ```
 
-![Package Installation Script Output](./install_pkg.png)
+The script uses `sudo` for package operations. Review the script before running it because it updates the local package index and installs software.
 
----
+![Package installation output](./install_pkg.png)
 
-## Problem 6: System Monitoring & Information Retrieval (`sysinfo.sh`)
+## Problem 6: System Monitoring — `sysinfo.sh`
 
-Retrieves and displays current user identity, hostname, root filesystem available space, and system uptime.
+Displays the current user, hostname, available space on the root filesystem, and system uptime.
 
-**1. Create the script file:**
-```bash
-vim sysinfo.sh
-```
-
-**2. Script content:**
-```bash
-#!/bin/bash
-echo "======================================"
-echo "        SYSTEM MONITORING REPORT      "
-echo "======================================"
-echo "Current User : $(whoami)"
-echo "Hostname     : $(hostname)"
-echo "Root Disk Avail: $(df -h / | awk 'NR==2 {print $4}')"
-echo "System Uptime: $(uptime -p)"
-echo "======================================"
-```
-
-**3. Set permissions & run:**
 ```bash
 chmod +x sysinfo.sh
 ./sysinfo.sh
 ```
 
-![System Monitoring Report Output](./sysinfo.png)
+![System information output](./sysinfo.png)
+
+## Verification and Troubleshooting
+
+Check Bash syntax before execution:
+
+```bash
+bash -n greeting.sh vote_check.sh mybackup multiply.sh install_pkg.sh sysinfo.sh
+```
+
+Useful checks:
+
+```bash
+file greeting.sh vote_check.sh mybackup multiply.sh install_pkg.sh sysinfo.sh
+ls -l
+```
+
+- **Permission denied:** Make the relevant file executable with `chmod +x filename`.
+- **APT command not found:** Run the package exercise on Ubuntu/Debian; Rocky Linux uses DNF instead.
+- **No backup files created:** Run `mybackup` in a directory containing one or more `.txt` files.
+- **Invalid numeric input:** The age and multiplication scripts reject non-integer input and ask for valid values.
+
+## What I Learned
+
+- How to read input and format output in Bash.
+- How to validate values before using numeric comparisons.
+- How loops can automate repetitive file operations.
+- How functions organize reusable logic.
+- How to check the exit status of system commands.
+- How to combine Linux utilities to produce a small system report.
