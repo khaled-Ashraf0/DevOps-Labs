@@ -1,0 +1,20 @@
+# Local secrets and environment configuration
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated lab output
+*.log
+*.bak
+active.txt
+failed.txt
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
