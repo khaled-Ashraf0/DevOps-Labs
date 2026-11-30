@@ -1,10 +1,18 @@
 services:
-  Apache:
-    image: httpd
+  web:
+    image: httpd:2.4-alpine
     ports:
-       - "8085:80"
-    restart: always
+      - "8085:80"
+    restart: unless-stopped
 
   db:
-    image: mongo
+    image: mongo:7.0
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:-labadmin}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:?Set MONGO_INITDB_ROOT_PASSWORD in .env}
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
 
+volumes:
+  mongo_data:
