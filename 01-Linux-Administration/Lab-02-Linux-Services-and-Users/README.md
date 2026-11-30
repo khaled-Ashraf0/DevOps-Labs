@@ -1,61 +1,136 @@
-# Lab 02: Linux Package, Service & User Management
+# Lab 02: Linux Package, Service, and User Management
 
-Hands-on administration tasks on **Ubuntu Server** covering APT package removal and cleanup, `systemd` service auditing, OpenSSH server deployment, and user password policy management.
+Hands-on administration tasks on **Ubuntu Server** covering APT package removal, `systemd` service auditing, OpenSSH server deployment, and password status inspection.
 
----
+## Environment and Prerequisites
 
-## 1. Package Removal & Dependency Cleanup (`apt`)
+- Ubuntu Server
+- A user with `sudo` privileges
+- Network access to the configured APT repositories
+
+> Package removal and account changes affect the VM. Use a dedicated lab environment.
+
+## 1. Package Removal and Dependency Cleanup
+
+Check whether Nginx is installed before removing it:
 
 ```bash
-# Purge nginx along with its configuration files
-sudo apt purge -y nginx
+dpkg -l nginx
+```
 
-# Remove unused residual dependencies
+Purge Nginx and then remove dependencies that are no longer needed:
+
+```bash
+sudo apt purge -y nginx
 sudo apt autoremove -y
 ```
 
----
-
-## 2. Auditing `systemd` Services
+Verify that the package is no longer installed:
 
 ```bash
-# Export all currently active services to a text file
-systemctl list-units --type=service --state=active > active.txt
+dpkg -s nginx
+```
 
-# Inspect the top 10 active services
+A non-zero exit status from `dpkg -s` indicates that the package is not installed.
+
+## 2. Auditing systemd Services
+
+Export active services to a text file in the current directory:
+
+```bash
+systemctl list-units --type=service --state=active --no-pager > active.txt
+
+# Display the first ten lines
 head -n 10 active.txt
+```
 
-# Export any failed services to verify system health
-systemctl list-units --type=service --state=failed > failed.txt
+Export failed services and inspect the result:
+
+```bash
+systemctl list-units --type=service --state=failed --no-pager > failed.txt
 cat failed.txt
 ```
 
----
+An empty failed-service list is a valid result; it means systemd did not report failed service units at the time of the check.
 
-## 3. Installing & Enabling OpenSSH Server
+## 3. Installing and Enabling OpenSSH Server
 
 ```bash
-# Update local package index and install openssh-server
-sudo apt update && sudo apt install -y openssh-server
+sudo apt update
+sudo apt install -y openssh-server
 
-# Enable SSH service to start on boot and start it immediately
+# Enable SSH at boot and start it now
 sudo systemctl enable --now ssh
 
-# Verify service status and listening port (22)
-sudo systemctl status ssh
+# Verify the service and listening socket
+sudo systemctl status ssh --no-pager
+sudo ss -lntp | grep ':22'
 ```
 
----
+The default SSH port is normally 22 unless the server configuration has been changed.
 
-## 4. User Account Password & Status Management
+## 4. User Account Password and Status Management
+
+The exercise uses an account named `devops_user`. Check whether it exists first:
 
 ```bash
-# Check the current password lock status of 'devops_user' (L = Locked)
-sudo passwd -S devops_user
+getent passwd devops_user
+```
 
-# Set a compliant password (minimum 8 characters)
-sudo passwd devops_user
+If it does not exist and this is your lab VM, create it:
 
-# Verify the account status changed to active password (P = Password set)
+```bash
+sudo useradd -m -s /bin/bash devops_user
+```
+
+Inspect its password status:
+
+```bash
 sudo passwd -S devops_user
 ```
+
+Common status markers include:
+
+- `P`: a password is set.
+- `L`: the password is locked.
+- `NP`: no password is set.
+
+Set or change the password interactively:
+
+```bash
+sudo passwd devops_user
+```
+
+Check the status again:
+
+```bash
+sudo passwd -S devops_user
+```
+
+> **Password policy note:** The minimum password length and complexity are controlled by the system's configured password-quality policy. Do not assume that every Ubuntu installation enforces an eight-character minimum by default.
+
+## 5. Verification Checklist
+
+- [ ] Nginx package state has been checked after removal.
+- [ ] `active.txt` contains the active service listing.
+- [ ] `failed.txt` contains the failed service listing (possibly empty).
+- [ ] OpenSSH is enabled and active.
+- [ ] The `devops_user` account exists.
+- [ ] Password status was checked before and after setting a password.
+
+## 6. Cleanup
+
+Remove the text files created by this lab:
+
+```bash
+rm -f active.txt failed.txt
+```
+
+Do not remove OpenSSH or the `devops_user` account if another lab depends on them.
+
+## What I Learned
+
+- APT can purge packages and remove unused dependencies.
+- systemd can report active and failed units.
+- OpenSSH must be enabled and running before remote login is available.
+- `passwd -S` reports account password status; it does not reveal the password.
