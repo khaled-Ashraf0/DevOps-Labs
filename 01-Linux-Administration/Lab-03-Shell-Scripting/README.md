@@ -19,7 +19,7 @@ chmod +x greeting.sh
 ./greeting.sh
 ```
 
-![Greeting script output](./greating.png)
+![Greeting script output](./greeting-output.png)
 
 ## Problem 2: Conditional Statements — `vote_check.sh`
 
