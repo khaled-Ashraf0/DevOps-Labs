@@ -124,12 +124,35 @@ Make sure the effective SSH configuration does not retain an unintended port 22 
 Validate the configuration before restarting the service:
 
 ```bash
-sudo sshd -t
+sudo /usr/sbin/sshd -t
 sudo systemctl restart ssh
 
-# Confirm that sshd is listening on port 2223
+# Confirm that the SSH daemon is listening on port 2223
 sudo ss -lntp | grep ':2223'
 ```
+
+**If systemd socket activation is enabled:** Check whether `ssh.socket` is active:
+
+```bash
+systemctl is-active ssh.socket
+```
+
+If it is active, the socket unit may control the listening port independently of `sshd_config`. Create a systemd override so the socket listens on 2223:
+
+```bash
+sudo mkdir -p /etc/systemd/system/ssh.socket.d
+sudo tee /etc/systemd/system/ssh.socket.d/override.conf >/dev/null <<'EOF'
+[Socket]
+ListenStream=
+ListenStream=2223
+EOF
+
+sudo systemctl daemon-reload
+sudo systemctl restart ssh.socket
+sudo ss -lntp | grep ':2223'
+```
+
+Only use this socket override when `ssh.socket` is active. Keep the original SSH session open during the change.
 
 **Connection safety check:** Open a second terminal and test a new connection using port 2223 (use the server's IP address when connecting remotely):
 
@@ -148,7 +171,7 @@ If the SSH configuration is invalid, restore the backup from the existing admini
 
 ```bash
 sudo cp -a /etc/ssh/sshd_config.bak /etc/ssh/sshd_config
-sudo sshd -t
+sudo /usr/sbin/sshd -t
 sudo systemctl restart ssh
 ```
 
