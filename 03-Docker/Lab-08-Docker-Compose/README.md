@@ -17,7 +17,7 @@ Deploying PostgreSQL alongside **Adminer** on port `8090` with persistent storag
 ## 3. MySQL & phpMyAdmin (`adminer-compose/php-compose`)
 Connecting a MySQL database container with **phpMyAdmin** on port `8082` over a custom bridge network.
 
-![Task 3 Output](screenshots/php.jpg)
+![Task 3 Output](screenshots/php.png)
 
 ---
 
@@ -31,7 +31,7 @@ Containerizing a Python Flask application using a custom `Dockerfile` (`python:3
 ## 5. WordPress & MariaDB (`wp-compose`)
 Multi-container deployment using `.env` variables, `depends_on`, and `restart: unless-stopped` on port `8092`.
 
-![Task 5 Output](<screenshots/Screenshot 2026-11-30 201351.png>)
+![Task 5 Output](screenshots/Screenshot%202026-11-30%20201351.png)
 
 ---
 
