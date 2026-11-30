@@ -1,89 +1,143 @@
-# Case Study 01: Automated Job Scheduling & Lifecycle Management (`atd` & `cron`)
+# Case Study 01: Automated Job Scheduling with `at` and `cron`
 
-End-to-end administration case study on **Ubuntu Server** implementing one-time background task execution via `at`, recurring log automation via `crontab`, queue auditing, and schedule cleanup.
+This Ubuntu Server case study demonstrates one-time scheduling with `at`, recurring scheduling with `cron`, checking job queues, verifying execution, and safely removing only the test jobs created for this exercise.
 
----
+> **Safety:** Run this in a lab VM. The commands below create files under `/tmp` and add entries to the current user's crontab. Do not delete the entire crontab on a shared or production account.
 
-## 1. Inspect & Enable `atd` Daemon
+## 1. Prerequisites and Service Checks
+
+Install the scheduling tools if they are not already present:
 
 ```bash
-# Verify 'at' utility installation
-which at
+sudo apt update
+sudo apt install -y at cron
 
-# Check status of the deferred execution scheduler (atd)
-sudo systemctl status atd
-
-# Ensure the service is enabled and running
 sudo systemctl enable --now atd
+sudo systemctl enable --now cron
+
+command -v at
+systemctl is-active atd
+systemctl is-active cron
 ```
 
----
+On Ubuntu, the service names are normally `atd` and `cron`.
 
-## 2. Schedule & Audit One-Time Background Jobs (`at`, `atq`, `atrm`)
+## 2. One-Time Jobs with `at`
+
+Schedule a command to run two minutes from now:
 
 ```bash
-# Schedule a non-interactive one-time task 2 minutes from current time
 echo "date >> /tmp/at-test.txt" | at now + 2 minutes
-
-# List queued one-time jobs to inspect Job ID and scheduled execution time
-atq
-
-# Verify execution output after the 2-minute window elapses
-ls -l /tmp/at-test.txt
-cat /tmp/at-test.txt
 ```
 
-### Canceling Queued Jobs Before Execution
+List the pending jobs and inspect the queue:
 
 ```bash
-# Schedule a test job 5 minutes from now
-echo "echo 'Cancelled task' > /tmp/cancel.txt" | at now + 5 minutes
-
-# Capture the Job ID from the active queue
-atq
-
-# Remove the pending job from the queue before execution (e.g., Job ID 7)
-atrm 7
-
-# Confirm the queue is empty
 atq
 ```
 
----
-
-## 3. Inspect `cron` Daemon & Configure Recurring Schedules
+After the scheduled time, verify that the command ran:
 
 ```bash
-# Verify that the cron service is active and running
-sudo systemctl status cron
+test -f /tmp/at-test.txt && cat /tmp/at-test.txt
+```
 
-# Schedule a high-frequency job running every minute (* * * * *)
-(crontab -l 2>/dev/null; echo "* * * * * date >> /tmp/cron-test.txt") | crontab -
+### Cancel a Pending Job Safely
 
-# Schedule an off-peak daily maintenance job at 02:00 AM (0 2 * * *)
-(crontab -l 2>/dev/null; echo "0 2 * * * echo 'Daily maintenance completed' >> /tmp/daily-task.txt") | crontab -
+Create a job for five minutes from now:
 
-# Inspect active user crontab entries
+```bash
+echo "echo 'This job should not run' > /tmp/cancel-test.txt" | at now + 5 minutes
+atq
+```
+
+Read the job ID from the `atq` output, then replace `JOB_ID` below with that number:
+
+```bash
+atrm JOB_ID
+atq
+```
+
+Verify after five minutes that `/tmp/cancel-test.txt` was not created.
+
+## 3. Recurring Jobs with `cron`
+
+Check the cron service:
+
+```bash
+systemctl status cron --no-pager
+```
+
+Add two sample jobs to the current user's crontab. The first runs every minute; the second runs daily at 02:00:
+
+```bash
+(crontab -l 2>/dev/null; \
+  echo "* * * * * date >> /tmp/cron-test.txt"; \
+  echo "0 2 * * * echo 'Daily maintenance completed' >> /tmp/daily-task.txt") | crontab -
+```
+
+Inspect the installed entries:
+
+```bash
 crontab -l
 ```
 
-### Validating Recurring Execution Output
+After one or more minutes, verify the recurring job:
 
 ```bash
-# Confirm timestamps are appended every minute
-cat /tmp/cron-test.txt
+tail -n 5 /tmp/cron-test.txt
 ```
-![Cron Execution Output](./cron-execution-output.png)
 
----
-
-## 4. Crontab Cleanup & Verification
+The daily job can be verified after 02:00 server-local time by checking:
 
 ```bash
-# Purge test cron entries to prevent log pollution
-crontab -r
+cat /tmp/daily-task.txt
+```
 
-# Confirm no active cron jobs remain for the user
+![Cron execution output](./cron-execution-output.png)
+
+## 4. Safe Cleanup — Remove Only These Test Entries
+
+**Do not use `crontab -r` for this exercise.** It removes the current user's entire crontab, including jobs that may belong to other tasks.
+
+Edit the current user's crontab:
+
+```bash
+crontab -e
+```
+
+Remove only the two lines added in this case study:
+
+```cron
+* * * * * date >> /tmp/cron-test.txt
+0 2 * * * echo 'Daily maintenance completed' >> /tmp/daily-task.txt
+```
+
+Save and exit, then verify the remaining crontab:
+
+```bash
 crontab -l
 ```
-![Active Crontab Entries](./crontab-list.png)
+
+Remove only the temporary output files created by this lab:
+
+```bash
+rm -f /tmp/at-test.txt /tmp/cancel-test.txt /tmp/cron-test.txt /tmp/daily-task.txt
+```
+
+![Crontab list](./crontab-list.png)
+
+## 5. Troubleshooting
+
+- **`at: command not found`:** Install the `at` package and confirm that `atd` is active.
+- **Job stays in the queue:** Check the job time, system time, and `systemctl status atd`.
+- **Cron output is missing:** Confirm the entry with `crontab -l`, check `systemctl status cron`, and remember that cron uses the machine's local time.
+- **Command works in the terminal but not in cron:** Use absolute paths and redirect standard output and errors to a log file while troubleshooting.
+- **A cleanup command removes unrelated jobs:** Restore only from a known backup; avoid blanket crontab deletion.
+
+## 6. What I Learned
+
+- `at` schedules a one-time command; `cron` schedules recurring commands.
+- `atq` lists pending one-time jobs and `atrm` cancels a selected job by ID.
+- A user's crontab is separate from system cron configuration.
+- Cleanup should remove only the resources created by the lab, not unrelated configuration.
