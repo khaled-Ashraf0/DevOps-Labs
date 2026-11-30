@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+       POSTGRES_PASSWORD: secretpassword
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  Adminer:
+    image: adminer
+    ports:
+      - "8090:8080"
+
+volumes:
+   pg_data:
