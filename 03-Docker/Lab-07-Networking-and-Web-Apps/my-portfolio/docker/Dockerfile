@@ -1,6 +1,12 @@
-from python:3.11-slim
-workdir /app
-run pip install --no-cache-dir flask
-copy app.py .
-expose 9000
-cmd ["python", "app.py"]
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app.py .
+
+EXPOSE 8080
+
+CMD ["python", "app.py"]
