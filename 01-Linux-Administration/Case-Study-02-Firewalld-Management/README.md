@@ -1,176 +1,206 @@
-# Case Study 02: Dynamic Ingress Traffic Control & Perimeter Hardening (`firewalld`)
+# Case Study 02: Firewall Zones, Runtime Rules, and Persistent Policy with firewalld
 
-Cross-distribution (`RHEL` / `Rocky Linux 9` & `Ubuntu 22.04+`) dynamic firewall administration covering trust zone inspection, runtime vs. permanent ingress rules, service/port revocation, `ufw` conflict prevention, and web-tier perimeter hardening.
+This case study practices firewall inspection, runtime and permanent rules, service and port control, and a simple web-tier access policy using `firewalld`.
 
----
+## Scope and Safety
 
-## Part 1: Inspect `firewalld` Daemon State
+- Examples are suitable for a lab VM running Rocky Linux 9 or Ubuntu with `firewalld` installed.
+- Package-management commands differ by distribution.
+- **Do not enable, disable, or replace firewall managers on a remote server unless you have console/out-of-band access and have confirmed the current SSH path will remain allowed.**
+- The example zone below is `public`. Replace it with the zone actually bound to your network interface.
 
-Verify package installation, inspect service status via `systemd`, and ensure `firewalld` is running and enabled on boot.
+## 1. Install and Start firewalld
+
+### Rocky Linux 9
 
 ```bash
-# 1. Verify package installation (RHEL/Rocky vs. Ubuntu/Debian)
-rpm -q firewalld              # RHEL / Rocky Linux
-dpkg -l | grep firewalld      # Ubuntu / Debian
-
-# 2. Check service status
-sudo systemctl status firewalld
-
-# 3. Start and enable at boot if inactive
+sudo dnf install -y firewalld
 sudo systemctl enable --now firewalld
 ```
 
----
+### Ubuntu Server
 
-## Part 2: Audit Firewall Trust Zones
-
-List pre-configured zones, identify the active zone bound to the network interface, and inspect its runtime parameters.
+First inspect the current firewall state:
 
 ```bash
-# 1. Display all available zones
+sudo ufw status verbose
+```
+
+If you are intentionally switching from UFW to firewalld, do so only in a disposable VM or with console access. Avoid managing the same host firewall policy through two tools at the same time. Then install and start firewalld:
+
+```bash
+sudo apt update
+sudo apt install -y firewalld
+sudo systemctl enable --now firewalld
+```
+
+Verify the service:
+
+```bash
+sudo systemctl is-active firewalld
+sudo firewall-cmd --state
+```
+
+## 2. Inspect Zones and Interfaces
+
+```bash
+# List available zones
 sudo firewall-cmd --get-zones
 
-# 2. Identify active zone(s) and bound interface(s)
+# Identify zones bound to active interfaces
 sudo firewall-cmd --get-active-zones
 
-# 3. Inspect active zone detailed runtime configuration
-sudo firewall-cmd --list-all
+# Show the default zone
+sudo firewall-cmd --get-default-zone
 ```
 
----
-
-## Part 3: Runtime Service Rule Injection
-
-Inject a temporary (`runtime`) traffic exception for the `http` service and verify its presence in the live active zone.
+Choose the zone that is actually attached to the interface carrying your traffic. For the examples below, assume it is `public`:
 
 ```bash
-# 1. Allow HTTP service in runtime configuration
-sudo firewall-cmd --add-service=http
-
-# 2. Verify live active zone rules
-sudo firewall-cmd --list-services
+ZONE=public
+sudo firewall-cmd --zone="$ZONE" --list-all
 ```
 
----
+Do not assume the interface is named `ens33`; interface names vary between virtual machines and cloud environments.
 
-## Part 4: Runtime Port Rule Injection
+## 3. Runtime Service Rule
 
-Allow inbound TCP traffic explicitly on custom application port `8080/tcp` in the live runtime engine.
+Runtime rules take effect immediately but are not retained after a firewalld reload or restart unless they are also made permanent.
 
 ```bash
-# 1. Allow inbound TCP traffic on port 8080
-sudo firewall-cmd --add-port=8080/tcp
+ZONE=public
 
-# 2. Verify port in runtime configuration
-sudo firewall-cmd --list-ports
+# Temporarily allow HTTP
+sudo firewall-cmd --zone="$ZONE" --add-service=http
+
+# Verify the runtime service list
+sudo firewall-cmd --zone="$ZONE" --list-services
 ```
 
----
+## 4. Runtime Port Rule
 
-## Part 5: Ingress Rule Revocation
-
-Remove the `http` service exception from the live firewall configuration and verify that it is no longer permitted.
+Temporarily allow inbound TCP port 8080:
 
 ```bash
-# 1. Revoke HTTP service exception from live runtime rules
-sudo firewall-cmd --remove-service=http
-
-# 2. Confirm HTTP is removed from active zone
-sudo firewall-cmd --list-services
+ZONE=public
+sudo firewall-cmd --zone="$ZONE" --add-port=8080/tcp
+sudo firewall-cmd --zone="$ZONE" --list-ports
 ```
 
----
+## 5. Revoke a Runtime Rule
 
-## Part 6: Persistent Policy Configuration
-
-Configure permanent rules written to disk that persist across firewall reloads and system reboots.
+Remove the HTTP runtime allowance and confirm the change:
 
 ```bash
-# 1. Permanently add HTTPS service
-sudo firewall-cmd --permanent --add-service=https
+ZONE=public
+sudo firewall-cmd --zone="$ZONE" --remove-service=http
+sudo firewall-cmd --zone="$ZONE" --list-services
+```
 
-# 2. Reload firewall engine to apply disk rules to live runtime
+## 6. Add Permanent Rules
+
+Permanent rules are written to disk. Reload firewalld to apply them to the runtime configuration:
+
+```bash
+ZONE=public
+
+sudo firewall-cmd --permanent --zone="$ZONE" --add-service=https
 sudo firewall-cmd --reload
 
-# 3. Verify HTTPS remains active after reload
-sudo firewall-cmd --list-all
+# Verify the resulting runtime configuration
+sudo firewall-cmd --zone="$ZONE" --list-all
 ```
 
----
-
-## Part 7: RHEL / Rocky Linux 9 Administration Practice
-
-Execute the end-to-end `firewalld` lifecycle on a RHEL-based node:
+To compare the stored permanent configuration with the live configuration:
 
 ```bash
-# 1. Verify active zone (typically 'public')
+sudo firewall-cmd --permanent --zone="$ZONE" --list-all
+sudo firewall-cmd --zone="$ZONE" --list-all
+```
+
+## 7. Rocky Linux 9 Web-Tier Practice
+
+Apply a persistent lab policy that permits SSH, HTTP, HTTPS, and TCP port 8080:
+
+```bash
+ZONE=public
+
+sudo firewall-cmd --permanent --zone="$ZONE" --add-service=ssh
+sudo firewall-cmd --permanent --zone="$ZONE" --add-service=http
+sudo firewall-cmd --permanent --zone="$ZONE" --add-service=https
+sudo firewall-cmd --permanent --zone="$ZONE" --add-port=8080/tcp
+
+sudo firewall-cmd --reload
+sudo firewall-cmd --zone="$ZONE" --list-all
+```
+
+## 8. Ubuntu Server Practice
+
+If UFW is active, decide which firewall manager will own the host policy before proceeding. On a remote machine, preserve the active SSH rule and have console recovery available.
+
+After firewalld is running, identify the active zone and test a runtime rule:
+
+```bash
 sudo firewall-cmd --get-active-zones
-sudo firewall-cmd --list-all
 
-# 2. Apply permanent service & custom port rules
-sudo firewall-cmd --permanent --add-service=http
-sudo firewall-cmd --permanent --add-service=https
-sudo firewall-cmd --permanent --add-port=8080/tcp
-
-# 3. Reload and verify persistence
-sudo firewall-cmd --reload
-sudo firewall-cmd --list-all
+ZONE=public
+sudo firewall-cmd --zone="$ZONE" --add-service=http
+sudo firewall-cmd --zone="$ZONE" --list-services
+sudo firewall-cmd --zone="$ZONE" --remove-service=http
 ```
 
----
+## 9. Final Lab Policy and Verification
 
-## Part 8: Ubuntu Administration Practice
+**Lab target policy (not a production security certification):**
 
-Deploy `firewalld` on Ubuntu while disabling `ufw` to avoid iptables/nftables rule conflicts:
+- Allowed services: `ssh`, `http`, `https`
+- Allowed port: `8080/tcp`
 
 ```bash
-# 1. Disable default UFW firewall to prevent rule conflicts
-sudo ufw disable
-sudo systemctl stop ufw
-sudo systemctl disable ufw
+ZONE=public
 
-# 2. Install firewalld via apt
-sudo apt update -y
-sudo apt install -y firewalld
+sudo firewall-cmd --permanent --zone="$ZONE" --add-service=ssh
+sudo firewall-cmd --permanent --zone="$ZONE" --add-service=http
+sudo firewall-cmd --permanent --zone="$ZONE" --add-service=https
+sudo firewall-cmd --permanent --zone="$ZONE" --add-port=8080/tcp
 
-# 3. Start and enable firewalld daemon
-sudo systemctl enable --now firewalld
-
-# 4. Validate zones and test rule lifecycle
-sudo firewall-cmd --get-active-zones
-sudo firewall-cmd --add-service=http
-sudo firewall-cmd --remove-service=http
-```
-
----
-
-## Final Challenge: Complete Web Tier Perimeter Hardening
-
-Build, apply, and audit the final production web-tier firewall baseline:
-
-* **Allowed Services:** `ssh`, `http`, `https`
-* **Allowed Ports:** `8080/tcp`
-
-```bash
-# 1. Apply all target services and ports permanently
-sudo firewall-cmd --permanent --add-service=ssh
-sudo firewall-cmd --permanent --add-service=http
-sudo firewall-cmd --permanent --add-service=https
-sudo firewall-cmd --permanent --add-port=8080/tcp
-
-# 2. Reload firewalld to enforce permanent baseline
 sudo firewall-cmd --reload
-
-# 3. Final audit & state verification
-sudo firewall-cmd --list-all
+sudo firewall-cmd --zone="$ZONE" --list-all
 ```
 
-**Expected Audit Output (`sudo firewall-cmd --list-all`):**
+The expected service and port entries are:
+
 ```text
-public (active)
-  target: default
-  interfaces: ens33
-  services: ssh http https
-  ports: 8080/tcp
+services: ssh http https
+ports: 8080/tcp
 ```
-<img width="451" height="227" alt="image" src="https://github.com/user-attachments/assets/1c3519c9-b829-4c84-8e20-921ffb91179a" />
+
+The interface and zone labels in your output depend on your own machine; do not expect a literal interface name such as `ens33`.
+
+![Firewall lab result](https://github.com/user-attachments/assets/1c3519c9-b829-4c84-8e20-921ffb91179a)
+
+## 10. Rollback and Troubleshooting
+
+To remove only the sample permanent rules created by this lab:
+
+```bash
+ZONE=public
+
+sudo firewall-cmd --permanent --zone="$ZONE" --remove-service=http
+sudo firewall-cmd --permanent --zone="$ZONE" --remove-service=https
+sudo firewall-cmd --permanent --zone="$ZONE" --remove-port=8080/tcp
+# Remove SSH only if you are certain another rule preserves your required access.
+sudo firewall-cmd --reload
+```
+
+- **Rule does not appear:** Check the zone and interface with `firewall-cmd --get-active-zones`.
+- **Runtime rule disappears:** This is expected after reload if it was not added permanently.
+- **SSH access is lost:** Use VM/cloud console access to inspect sshd and firewall state; do not rely on a second SSH connection that cannot be established.
+- **UFW and firewalld are both active:** Choose one firewall manager for the lab and document the transition.
+
+## What I Learned
+
+- A zone represents a trust level and is associated with interfaces or sources.
+- Runtime changes are temporary; permanent changes survive reloads.
+- Rules must be applied to the zone carrying the traffic.
+- Firewall changes can interrupt remote administration, so preserve a recovery path.
