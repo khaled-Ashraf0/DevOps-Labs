@@ -86,7 +86,7 @@ curl -i http://localhost:7070/about
 docker logs senior-flask
 ```
 
-![Flask application output](screenshots/snior.png)
+![Flask application output](screenshots/flask-app.png)
 
 ## 5. WordPress and MariaDB
 
