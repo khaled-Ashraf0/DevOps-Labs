@@ -1,5 +1,45 @@
-# Docker & Docker Compose Labs
+# Lab 08: Docker & Docker Compose
 
-1. **Custom Flask Image (`flask_app`):** Containerizing a Python Flask application using a custom `Dockerfile` (`python:3.12-alpine`).
-2. **WordPress & MariaDB (`wp-compose`):** Multi-container deployment using `.env` variables, `depends_on`, and `restart: unless-stopped`.
-3. **Flask & Redis Visit Counter (`flask-redis`):** Persistent state management using Redis AOF (`--appendonly yes`) and a named volume (`redis_data`).
+## 1. Basic Docker Compose: Apache & MongoDB (`docker-compose.yml`)
+Running multi-service containers (`httpd` and `mongo`) on port `8085` with `restart: always`.
+
+![Task 1 Output](screenshots/compose-config.png)
+
+---
+
+## 2. PostgreSQL & Adminer (`adminer-compose`)
+Deploying PostgreSQL alongside **Adminer** on port `8090` with persistent storage and SQL query execution.
+
+![Task 2 Output](screenshots/wordpress.png)
+
+---
+
+## 3. MySQL & phpMyAdmin (`adminer-compose/php-compose`)
+Connecting a MySQL database container with **phpMyAdmin** on port `8082` over a custom bridge network.
+
+![Task 3 Output](screenshots/php.jpg)
+
+---
+
+## 4. Custom Flask Image (`flask_app`)
+Containerizing a Python Flask application using a custom `Dockerfile` (`python:3.12-alpine`) exposed on port `7070`.
+
+![Task 4 Output](screenshots/snior.png)
+
+---
+
+## 5. WordPress & MariaDB (`wp-compose`)
+Multi-container deployment using `.env` variables, `depends_on`, and `restart: unless-stopped` on port `8092`.
+
+![Task 5 Output](<screenshots/Screenshot 2026-11-30 201351.png>)
+
+---
+
+## 6. Flask & Redis Visit Counter (`flask-redis`)
+Persistent state management using Redis AOF (`--appendonly yes`) and a named volume (`redis_data`) on port `9000`.
+
+### Visit Counter (`/`)
+![Task 6 Counter](screenshots/counter-page.png)
+
+### Counter Reset (`/reset`)
+![Task 6 Reset](screenshots/reset.png)
