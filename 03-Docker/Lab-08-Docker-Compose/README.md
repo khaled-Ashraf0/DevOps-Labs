@@ -140,7 +140,11 @@ curl -i http://localhost:9000/health
 
 ### Reset Response
 
-![Counter reset](screenshots/reset.png)
+The POST endpoint returns the following response when the reset succeeds:
+
+```text
+Visits counter has been reset to 0.
+```
 
 ## Operational Commands
 
