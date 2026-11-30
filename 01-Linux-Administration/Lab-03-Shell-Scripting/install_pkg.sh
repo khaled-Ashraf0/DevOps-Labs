@@ -7,7 +7,7 @@ if [[ ! -r /etc/os-release ]]; then
 fi
 
 . /etc/os-release
-if [[ "${ID:-}" != "ubuntu" && "${ID_LIKE:-}" != *debian* ]]; then
+if [[ "${ID:-}" != "ubuntu" && "${ID:-}" != "debian" && "${ID_LIKE:-}" != *debian* ]]; then
     printf 'This exercise uses APT and is intended for Ubuntu/Debian.\n' >&2
     exit 1
 fi
