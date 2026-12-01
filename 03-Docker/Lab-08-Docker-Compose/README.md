@@ -1,6 +1,6 @@
 # Lab 08: Multi-Container Applications with Docker Compose
 
-This lab contains six Compose exercises. Each project lives in its own directory and can be started independently.
+This lab contains six containerized exercises: five independent Docker Compose projects and one standalone Flask image built with Docker. Each exercise lives in its own directory and can be run independently.
 
 ## Prerequisites
 
