@@ -18,7 +18,7 @@ services:
   phpmyadmin:
     image: phpmyadmin:5
     ports:
-      - "127.0.0.1:8082:80"
+      - "127.0.0.1:8091:80"
     environment:
       PMA_HOST: mysql
     depends_on:
@@ -33,3 +33,4 @@ volumes:
 
 networks:
   db-net:
+    name: db-net
