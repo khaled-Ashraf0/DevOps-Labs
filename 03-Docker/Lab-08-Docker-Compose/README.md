@@ -30,7 +30,8 @@ docker compose config
 docker compose up -d
 docker compose ps
 curl -I http://localhost:8085
-docker compose logs --tail=50
+docker compose logs --tail=50 db
+docker compose down
 ```
 
 ## 2. PostgreSQL and Adminer
@@ -57,11 +58,41 @@ Adminer login values:
 
 Open [http://localhost:8090](http://localhost:8090).
 
+Create the required `students` table and at least three rows. This command is repeatable and avoids duplicate student IDs:
+
+```bash
+docker compose exec -T db sh -c 'PGPASSWORD="$POSTGRES_PASSWORD" psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' <<'SQL'
+CREATE TABLE IF NOT EXISTS students (
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR(100) NOT NULL,
+    course VARCHAR(100) NOT NULL
+);
+
+INSERT INTO students (student_id, student_name, course) VALUES
+    (1, 'Ali', 'Docker'),
+    (2, 'Sara', 'Linux'),
+    (3, 'Omar', 'DevOps')
+ON CONFLICT (student_id) DO NOTHING;
+
+SELECT * FROM students ORDER BY student_id;
+SQL
+```
+
+Verify persistence by bringing the stack down **without** deleting volumes, then starting it again:
+
+```bash
+docker compose down
+docker compose up -d
+docker compose exec -T db sh -c 'PGPASSWORD="$POSTGRES_PASSWORD" psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT * FROM students ORDER BY student_id;"'
+```
+
+The same three rows should still be present. Do not use `docker compose down -v` for this test.
+
 ## 3. MySQL and phpMyAdmin
 
 **Directory:** `adminer-compose/php-compose/`
 
-This stack runs MySQL with persistent storage and phpMyAdmin on host port 8082.
+This stack runs MySQL with persistent storage and phpMyAdmin on host port 8091. Both services are attached to the custom Docker network named `db-net`.
 
 ```bash
 cd adminer-compose/php-compose
@@ -69,9 +100,10 @@ cp .env.example .env
 docker compose config
 docker compose up -d
 docker compose ps
+docker network inspect db-net
 ```
 
-Open [http://localhost:8082](http://localhost:8082). Use `mysql` as the server name and the database credentials from the local `.env` file.
+Open [http://localhost:8091](http://localhost:8091). Log in with `mysql` as the server, `root` as the username, and the local `MYSQL_ROOT_PASSWORD` value from `.env`. Create a database named `senior_academy` in phpMyAdmin. The `db-net` inspection should show both the MySQL and phpMyAdmin containers attached to the network.
 
 ## 4. Custom Flask Image
 
@@ -81,9 +113,9 @@ The Flask application listens on container port 8000. The example publishes it o
 
 ```bash
 cd flask_app
-docker build -t senior-flask:v1 .
+docker build -t my-flask:v1 .
 docker rm -f senior-flask 2>/dev/null || true
-docker run -d --name senior-flask -p 7070:8000 senior-flask:v1
+docker run -d --name senior-flask -p 7070:8000 my-flask:v1
 
 curl -i http://localhost:7070
 curl -i http://localhost:7070/about
@@ -134,6 +166,12 @@ Reset the counter with an HTTP POST request:
 curl -i -X POST http://localhost:9000/reset
 ```
 
+After the reset, request the home page again. The counter should start from 1:
+
+```bash
+curl -i http://localhost:9000/
+```
+
 The screenshot below records the successful POST reset, Redis value verification, and application health check.
 
 Health check:
@@ -147,6 +185,22 @@ curl -i http://localhost:9000/health
 ### Visit Counter
 
 ![Visit counter](screenshots/counter-page.png)
+
+### Verify Redis Persistence
+
+Visit the home page several times and note the current count. Then restart the stack **without** removing its named volume:
+
+```bash
+curl -i http://localhost:9000/
+docker compose exec -T redis redis-cli GET visits
+docker compose down
+docker compose up -d
+docker compose ps
+docker compose exec -T redis redis-cli GET visits
+curl -i http://localhost:9000/
+```
+
+Immediately after `docker compose up -d`, the Redis value should match the value recorded before `down`. The final home-page request should increment that preserved value by one.
 
 ### Reset Response
 
