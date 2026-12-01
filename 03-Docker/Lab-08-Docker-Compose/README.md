@@ -136,13 +136,15 @@ Reset the counter with an HTTP POST request:
 curl -i -X POST http://localhost:9000/reset
 ```
 
-> **Screenshot refresh:** After the POST reset succeeds, capture the terminal response and the health-check response. Replace `screenshots/reset.png` with that fresh capture. See the [Screenshot Refresh Guide](../../SCREENSHOT-REFRESH.md).
+The screenshot below records the successful POST reset, Redis value verification, and application health check.
 
 Health check:
 
 ```bash
 curl -i http://localhost:9000/health
 ```
+
+![Flask Redis POST reset and health check](screenshots/reset-post-evidence.webp)
 
 ### Visit Counter
 
