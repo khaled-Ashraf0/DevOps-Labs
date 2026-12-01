@@ -62,7 +62,7 @@ for project in apache-mongo-compose adminer-compose adminer-compose/php-compose 
 done
 
 docker compose ls
-docker ps --format "table {{.Names}}\\t{{.Status}}\\t{{.Ports}}"
+docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 ```
 
 Capture the final `docker compose ls` and `docker ps` table in one terminal screenshot. It should show container names, running/healthy status where available, and published host ports. Save it as:
