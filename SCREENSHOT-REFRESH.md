@@ -20,7 +20,7 @@ sudo tail -n 10 /var/log/disk_health.log
 Capture one terminal screenshot showing the script invocation, its actual output, and the log tail. Save it as:
 
 ```text
-01-Linux-Administration/Lab-04-Finalizing-Linux-Administration/screenshots/disk-checker-current.png
+01-Linux-Administration/Lab-04-Finalizing-Linux-Administration/screenshots/disk-checker-current.webp
 ```
 
 The reported percentage and normal/warning message depend on the actual filesystem usage. Do not edit the result to force a particular percentage.
