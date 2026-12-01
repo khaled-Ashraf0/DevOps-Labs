@@ -16,15 +16,13 @@ DevOps-Labs/
 │   ├── Lab-01-Hands-on-Linux/
 │   ├── Lab-02-Linux-Services-and-Users/
 │   ├── Lab-03-Shell-Scripting/
-│   │   ├── greeting.sh
-│   │   ├── vote_check.sh
-│   │   ├── mybackup
-│   │   ├── multiply.sh
-│   │   ├── install_pkg.sh
-│   │   └── sysinfo.sh
+│   │   ├── scripts (six executable Bash exercises)
+│   │   └── screenshots/ (lab evidence)
 │   ├── Lab-04-Finalizing-Linux-Administration/
-│   │   └── scripts/disk_checker.sh
+│   │   ├── scripts/disk_checker.sh
+│   │   └── screenshots/ (lab evidence)
 │   ├── Case-Study-01-Task-Automation-at-cron/
+│   │   └── screenshots/
 │   └── Case-Study-02-Firewalld-Management/
 │
 ├── 02-Python-Fundamentals/
