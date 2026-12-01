@@ -8,22 +8,34 @@ The repository is actively updated as I complete and publish new exercises.
 
 ```text
 DevOps-Labs/
+├── .gitignore
+├── README.md
 ├── 01-Linux-Administration/
 │   ├── Lab-01-Hands-on-Linux/
 │   ├── Lab-02-Linux-Services-and-Users/
 │   ├── Lab-03-Shell-Scripting/
+│   │   ├── greeting.sh
+│   │   ├── vote_check.sh
+│   │   ├── mybackup
+│   │   ├── multiply.sh
+│   │   ├── install_pkg.sh
+│   │   └── sysinfo.sh
 │   ├── Lab-04-Finalizing-Linux-Administration/
+│   │   └── scripts/disk_checker.sh
 │   ├── Case-Study-01-Task-Automation-at-cron/
 │   └── Case-Study-02-Firewalld-Management/
 │
 ├── 02-Python-Fundamentals/
 │   └── README.md
 │
-├── 03-Docker/
-│   ├── Lab-07-Networking-and-Web-Apps/
-│   └── Lab-08-Docker-Compose/
-│
-└── README.md
+└── 03-Docker/
+    ├── Lab-07-Networking-and-Web-Apps/
+    └── Lab-08-Docker-Compose/
+        ├── apache-mongo-compose/
+        ├── adminer-compose/
+        ├── flask_app/
+        ├── flask-redis/
+        └── wp-compose/
 ```
 
 ## Learning Progress
