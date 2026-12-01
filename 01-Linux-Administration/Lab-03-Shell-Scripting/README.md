@@ -43,7 +43,7 @@ chmod +x mybackup
 
 Run it from a disposable test directory containing text files so the created backup copies are easy to inspect.
 
-![Backup loop output](./file.png)
+![Backup loop output](./backup-output.png)
 
 ## Problem 4: Functions and Arithmetic — `multiply.sh`
 
