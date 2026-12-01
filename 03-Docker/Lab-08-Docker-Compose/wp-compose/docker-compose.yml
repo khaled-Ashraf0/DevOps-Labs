@@ -17,7 +17,7 @@ services:
       start_period: 30s
 
   wordpress:
-    image: wordpress:php8.3-apache
+    image: wordpress:php8.5-apache
     restart: unless-stopped
     ports:
       - "127.0.0.1:8092:80"
