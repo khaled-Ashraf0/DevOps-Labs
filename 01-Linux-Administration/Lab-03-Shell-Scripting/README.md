@@ -8,7 +8,7 @@ A set of practical Bash exercises covering interactive input, validation, condit
 - Ubuntu/Debian for the APT package-management exercise
 - `sudo` access for installing packages
 
-The executable scripts are stored in this directory so they can be reviewed and run directly.
+The executable scripts are stored in this directory so they can be reviewed and run directly. All lab images are grouped in the dedicated `screenshots/` folder.
 
 ## Problem 1: User Input and Formatting — [`greeting.sh`](./greeting.sh)
 
@@ -19,7 +19,7 @@ chmod +x greeting.sh
 ./greeting.sh
 ```
 
-![Greeting script output](./greeting-output.png)
+![Greeting script output](./screenshots/greeting-output.png)
 
 ## Problem 2: Conditional Statements — [`vote_check.sh`](./vote_check.sh)
 
@@ -30,7 +30,7 @@ chmod +x vote_check.sh
 ./vote_check.sh
 ```
 
-![Vote check output](./vote.png)
+![Vote check output](./screenshots/vote.png)
 
 ## Problem 3: Loops and File Management — [`mybackup`](./mybackup)
 
@@ -43,7 +43,7 @@ chmod +x mybackup
 
 Run it from a disposable test directory containing text files so the created backup copies are easy to inspect.
 
-![Backup loop output](./backup-output.png)
+![Backup loop output](./screenshots/backup-output.png)
 
 ## Problem 4: Functions and Arithmetic — [`multiply.sh`](./multiply.sh)
 
@@ -54,7 +54,7 @@ chmod +x multiply.sh
 ./multiply.sh
 ```
 
-![Multiply function output](./multiply.png)
+![Multiply function output](./screenshots/multiply.png)
 
 ## Problem 5: Package Management — [`install_pkg.sh`](./install_pkg.sh)
 
@@ -67,7 +67,7 @@ chmod +x install_pkg.sh
 
 The script uses `sudo` for package operations. Review the script before running it because it updates the local package index and installs software.
 
-![Package installation output](./install_pkg.png)
+![Package installation output](./screenshots/install_pkg.png)
 
 ## Problem 6: System Monitoring — [`sysinfo.sh`](./sysinfo.sh)
 
@@ -78,7 +78,7 @@ chmod +x sysinfo.sh
 ./sysinfo.sh
 ```
 
-![System information output](./sysinfo.png)
+![System information output](./screenshots/sysinfo.png)
 
 ## Verification and Troubleshooting
 
