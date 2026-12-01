@@ -20,7 +20,7 @@ sudo tail -n 10 /var/log/disk_health.log
 Capture one terminal screenshot showing the script invocation, its actual output, and the log tail. Save it as:
 
 ```text
-01-Linux-Administration/Lab-04-Finalizing-Linux-Administration/screenshots/disk-checker-current.webp
+01-Linux-Administration/Lab-04-Finalizing-Linux-Administration/screenshots/disk-checker-current.png
 ```
 
 The reported percentage and normal/warning message depend on the actual filesystem usage. Do not edit the result to force a particular percentage.
@@ -41,7 +41,7 @@ curl -i http://localhost:9000/health
 Capture the terminal showing the running services, the successful **POST** request to `/reset`, its HTTP response, and the health check. Save it as:
 
 ```text
-03-Docker/Lab-08-Docker-Compose/screenshots/reset-post-evidence.webp
+03-Docker/Lab-08-Docker-Compose/screenshots/reset-post-evidence.png
 ```
 
 The reset must be shown as `POST`, not as a browser visit or a GET request.
