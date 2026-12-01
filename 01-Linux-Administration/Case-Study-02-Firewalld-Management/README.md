@@ -20,13 +20,7 @@ sudo systemctl enable --now firewalld
 
 ### Ubuntu Server
 
-First inspect the current firewall state:
-
-```bash
-sudo ufw status verbose
-```
-
-If UFW is installed and active, inspect its current policy first:
+First inspect the current firewall state. If UFW is installed, this command reports its status and current rules:
 
 ```bash
 sudo ufw status verbose
