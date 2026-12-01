@@ -12,6 +12,7 @@ This lab practices building custom Nginx and Flask images, connecting containers
 ## Repository Layout
 
 - `my-portfolio/Dockerfile` — custom Nginx image and static web content
+- `my-portfolio/.dockerignore` — excludes the nested Flask project from the Nginx build context
 - `my-portfolio/nginx.conf` — Nginx virtual-host configuration
 - `my-portfolio/docker/` — Flask application, Dockerfile, and requirements
 - `screenshots/` — terminal evidence for the four tasks
@@ -86,6 +87,8 @@ curl -i http://localhost:8086
 ## Task 4: Containerize a Python Flask App
 
 The Flask application listens on container port `8080`. Host port `9000` is mapped to it.
+
+> **Development-server note:** This lab uses Flask's built-in development server for learning. For production deployments, use a production WSGI server (such as Gunicorn or uWSGI) behind an appropriate reverse proxy.
 
 ```bash
 docker build -t flask-app:v1 ./my-portfolio/docker
