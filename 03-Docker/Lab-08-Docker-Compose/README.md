@@ -158,6 +158,14 @@ The POST endpoint returns the following response when the reset succeeds:
 Visits counter has been reset to 0.
 ```
 
+## Combined Service Status and Published Ports
+
+The screenshot below records all five Compose projects running together. It includes the published host ports and the health status where a service defines a health check.
+
+![Docker Compose projects, container status, and published ports](screenshots/compose-status-and-ports.webp)
+
+The separate `flask-app` container visible in the container list belongs to the standalone custom Flask image exercise in this lab; it is not part of the five Compose projects.
+
 ## Operational Commands
 
 Run these commands from the relevant project directory:
