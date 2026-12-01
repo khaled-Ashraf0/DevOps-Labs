@@ -4,6 +4,8 @@ A hands-on portfolio documenting my practical learning journey in **Linux Admini
 
 The repository is actively updated as I complete and publish new exercises.
 
+For the current evidence-capture steps, see the [Screenshot Refresh Guide](./SCREENSHOT-REFRESH.md).
+
 ## Repository Structure
 
 ```text
