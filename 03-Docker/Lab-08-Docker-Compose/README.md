@@ -9,6 +9,8 @@ This lab contains six Compose exercises. Each project lives in its own directory
 - Host ports used by these labs must be available
 - Copy each `.env.example` to `.env` where required; never commit real credentials
 
+**Working-directory rule:** Each `cd` command below assumes you start from the `03-Docker/Lab-08-Docker-Compose/` directory. Run each project block in a fresh terminal opened at that directory, or return to that directory before starting the next project.
+
 > These examples are for local learning. The sample credentials in `.env.example` are placeholders for disposable labs, not production secrets. Images use explicit major/minor tags where practical; review the upstream image lifecycle before using them in real deployments.
 
 ## 1. Apache and MongoDB
