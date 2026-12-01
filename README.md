@@ -33,6 +33,7 @@ DevOps-Labs/
     └── Lab-08-Docker-Compose/
         ├── apache-mongo-compose/
         ├── adminer-compose/
+        │   └── php-compose/
         ├── flask_app/
         ├── flask-redis/
         └── wp-compose/
