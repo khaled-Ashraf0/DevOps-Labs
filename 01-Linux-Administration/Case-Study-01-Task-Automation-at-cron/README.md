@@ -68,19 +68,32 @@ Check the cron service:
 systemctl status cron --no-pager
 ```
 
-Add two sample jobs to the current user's crontab. The first runs every minute; the second runs daily at 02:00:
-
-```bash
-(crontab -l 2>/dev/null; \
-  echo "* * * * * date >> /tmp/cron-test.txt"; \
-  echo "0 2 * * * echo 'Daily maintenance completed' >> /tmp/daily-task.txt") | crontab -
-```
-
-Inspect the installed entries:
+Inspect the current user's crontab before editing it:
 
 ```bash
 crontab -l
 ```
+
+Open the editor:
+
+```bash
+crontab -e
+```
+
+Add these two sample lines only if they are not already present. The first runs every minute; the second runs daily at 02:00:
+
+```cron
+* * * * * date >> /tmp/cron-test.txt
+0 2 * * * echo 'Daily maintenance completed' >> /tmp/daily-task.txt
+```
+
+Save and exit, then verify the installed entries:
+
+```bash
+crontab -l
+```
+
+> **Repeatability note:** Check for these entries before adding them again. Adding the same cron line repeatedly creates duplicate scheduled jobs.
 
 After one or more minutes, verify the recurring job:
 
