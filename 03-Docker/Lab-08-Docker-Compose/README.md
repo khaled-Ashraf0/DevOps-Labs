@@ -33,7 +33,7 @@ curl -I http://localhost:8085
 docker compose logs --tail=50
 ```
 
-![Apache and MongoDB compose output](screenshots/compose-config.png)
+> **Screenshot refresh:** The previous Compose configuration image predates the current Compose files. It is retained in the screenshots folder for reference, but is no longer presented as current evidence. Capture the running services and published ports using the [Screenshot Refresh Guide](../../SCREENSHOT-REFRESH.md).
 
 ## 2. PostgreSQL and Adminer
 
@@ -133,8 +133,10 @@ Open [http://localhost:9000](http://localhost:9000) to increment the counter.
 Reset the counter with an HTTP POST request:
 
 ```bash
-curl -X POST http://localhost:9000/reset
+curl -i -X POST http://localhost:9000/reset
 ```
+
+> **Screenshot refresh:** After the POST reset succeeds, capture the terminal response and the health-check response. Replace `screenshots/reset.png` with that fresh capture. See the [Screenshot Refresh Guide](../../SCREENSHOT-REFRESH.md).
 
 Health check:
 
