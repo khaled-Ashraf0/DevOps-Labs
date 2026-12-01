@@ -107,7 +107,7 @@ The daily job can be verified after 02:00 server-local time by checking:
 cat /tmp/daily-task.txt
 ```
 
-![Cron execution output](./cron-execution-output.png)
+![Cron execution output](./screenshots/cron-execution-output.png)
 
 ## 4. Safe Cleanup — Remove Only These Test Entries
 
@@ -138,7 +138,7 @@ Remove only the temporary output files created by this lab:
 rm -f /tmp/at-test.txt /tmp/cancel-test.txt /tmp/cron-test.txt /tmp/daily-task.txt
 ```
 
-![Crontab list](./crontab-list.png)
+![Crontab list](./screenshots/crontab-list.png)
 
 ## 5. Troubleshooting
 
