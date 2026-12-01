@@ -144,7 +144,7 @@ Health check:
 curl -i http://localhost:9000/health
 ```
 
-![Flask Redis POST reset and health check](screenshots/reset-post-evidence.webp)
+![Flask Redis POST reset and health check](screenshots/reset-post-evidence.png)
 
 ### Visit Counter
 
@@ -162,7 +162,7 @@ Visits counter has been reset to 0.
 
 The screenshot below records all five Compose projects running together. It includes the published host ports and the health status where a service defines a health check.
 
-![Docker Compose projects, container status, and published ports](screenshots/compose-status-and-ports.webp)
+![Docker Compose projects, container status, and published ports](screenshots/compose-status-and-ports.png)
 
 The separate `flask-app` container visible in the container list belongs to the standalone custom Flask image exercise in this lab; it is not part of the five Compose projects.
 
