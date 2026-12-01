@@ -205,7 +205,7 @@ The script appends both standard output and standard error to the log using:
 check_disk_space >> "$LOG_FILE" 2>> "$LOG_FILE"
 ```
 
-![Disk monitoring output](https://github.com/user-attachments/assets/24bb8c7e-b798-4879-ad39-30b8fa54f93c)
+> **Screenshot refresh:** The previous disk-monitoring image came from an earlier script revision, so it has been removed from the current walkthrough rather than presented as fresh execution evidence. Capture the current command output and log using the steps in [Screenshot Refresh Guide](../../SCREENSHOT-REFRESH.md).
 
 ## Part 4: Task Scheduling (`cron` and `at`)
 
