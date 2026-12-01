@@ -1,0 +1,4 @@
+# The Nginx image only needs the Dockerfile, nginx.conf, and html/ directory.
+docker/
+.git/
+*.log
