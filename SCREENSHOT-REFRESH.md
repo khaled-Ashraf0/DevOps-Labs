@@ -2,6 +2,10 @@
 
 Use this guide to replace only the evidence images affected by the recent code and Compose changes. Capture screenshots from the Linux VM or Docker host where you actually run the labs. Do not use an illustrative image as proof of an execution.
 
+## Screenshot organization
+
+Each lab or case study keeps its own `screenshots/` directory. Images are stored inside the directory belonging to the lab they document; there is no shared repository-wide screenshots folder. This file is only the central instruction guide.
+
 ## 1. Lab 04 — Disk Checker
 
 From the repository root, run:
