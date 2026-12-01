@@ -41,7 +41,7 @@ curl -i http://localhost:9000/health
 Capture the terminal showing the running services, the successful **POST** request to `/reset`, its HTTP response, and the health check. Save it as:
 
 ```text
-03-Docker/Lab-08-Docker-Compose/screenshots/reset.png
+03-Docker/Lab-08-Docker-Compose/screenshots/reset-post-evidence.webp
 ```
 
 The reset must be shown as `POST`, not as a browser visit or a GET request.
