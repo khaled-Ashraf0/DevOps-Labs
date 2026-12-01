@@ -21,6 +21,7 @@ docker images
 
 The image was also pulled automatically when the container was first run in Task 2.
 
+
 ## Task 2: Run Apache in Detached Mode
 
 ~~~bash
@@ -29,6 +30,9 @@ docker ps
 ~~~
 
 Open http://localhost:8080 to view the default Apache page.
+
+![Tasks 1–2: Apache image downloaded and container launched](Screenshots/task-01.jpg)
+
 
 ## Task 3: View and Follow Container Logs
 
@@ -46,6 +50,11 @@ docker logs -f --timestamps my-web
 
 Press Ctrl+C to stop following the logs. This does not stop the container.
 
+![Task 3: Last 20 container log lines](Screenshots/task-02.jpg)
+
+![Task 3: Live logs with timestamps](Screenshots/task-03.jpg)
+
+
 > Apache may print an AH00558 ServerName warning in the logs. It is a warning and does not prevent the web server from running.
 
 ## Task 4: Run a Command Inside the Container
@@ -57,6 +66,9 @@ docker exec my-web ls /usr/local/apache2/htdocs
 ~~~
 
 The default index.html file should be listed.
+
+![Task 4: Listing Apache document-root files](Screenshots/task-04.jpg)
+
 
 ## Task 5: Inspect the Container IP and Port Mapping
 
@@ -79,6 +91,9 @@ curl http://localhost:8080
 ~~~
 
 The expected response is the default Apache HTML page, including the text "It works!".
+
+![Task 5: Container IP, port mapping, and HTTP response](Screenshots/task-05.jpg)
+
 
 ## Task 6: Create and Copy a Custom HTML Page
 
@@ -121,6 +136,9 @@ docker stats my-web
 
 Press Ctrl+C to exit the live statistics view.
 
+![Task 7: Live CPU and memory statistics](Screenshots/task-07.jpg)
+
+
 ## Task 8: Stop the Container and List All Containers
 
 ~~~bash
@@ -129,6 +147,9 @@ docker ps -a
 ~~~
 
 The my-web container should appear with an Exited status.
+
+![Task 8: Stopped container shown by docker ps -a](Screenshots/task-08.jpg)
+
 
 ## Task 9: Run Two More Apache Containers and Clean Up This Lab
 
@@ -146,6 +167,9 @@ docker rm -f my-web web-2 web-3
 ~~~
 
 This removes only these three containers. It does not delete images, volumes, networks, or containers belonging to other labs.
+
+![Tasks 9–10: Selected containers removed and httpd:2.4 tag deleted](Screenshots/task-09-10.jpg)
+
 
 ## Task 10: Remove the Apache Image Tag and Verify
 

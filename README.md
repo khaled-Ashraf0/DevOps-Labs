@@ -21,7 +21,8 @@ DevOps-Labs/
 └── 03-Docker/
     ├── Lab-06-Docker-Part-1/
     │   ├── README.md
-    │   └── index.html
+    │   ├── index.html
+    │   └── Screenshots/
     ├── Lab-07-Networking-and-Web-Apps/
     └── Lab-08-Docker-Compose/
 ~~~
