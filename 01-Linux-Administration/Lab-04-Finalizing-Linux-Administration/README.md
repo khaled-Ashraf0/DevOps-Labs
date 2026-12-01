@@ -78,7 +78,7 @@ sudo systemctl enable --now nginx
 sudo systemctl enable --now ssh
 ```
 
-Before enabling or changing firewall rules on a remote server, confirm which zone is active and make sure your current SSH access is allowed. On a remote machine, keep the current SSH session open and retain console access if possible.
+Before enabling or changing firewall rules on a remote server, confirm which zone is active and make sure your current SSH access is allowed. On a remote machine, keep the current SSH session open and retain console access if possible. If UFW is already active on Ubuntu, review the safe UFW-to-firewalld transition in [Case Study 02](../Case-Study-02-Firewalld-Management/README.md) before enabling firewalld; do not run two firewall managers without a deliberate migration plan.
 
 ```bash
 sudo systemctl enable --now firewalld
