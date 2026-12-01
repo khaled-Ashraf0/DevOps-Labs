@@ -205,7 +205,9 @@ The script appends both standard output and standard error to the log using:
 check_disk_space >> "$LOG_FILE" 2>> "$LOG_FILE"
 ```
 
-> **Screenshot refresh:** The previous disk-monitoring image came from an earlier script revision, so it has been removed from the current walkthrough rather than presented as fresh execution evidence. Capture the current command output and log using the steps in [Screenshot Refresh Guide](../../SCREENSHOT-REFRESH.md).
+**Current execution evidence (Ubuntu):** The screenshot below shows the installed script, a successful run, and the latest entries written to `/var/log/disk_health.log`.
+
+![Disk checker execution and log](./screenshots/disk-checker-current.webp)
 
 ## Part 4: Task Scheduling (`cron` and `at`)
 
