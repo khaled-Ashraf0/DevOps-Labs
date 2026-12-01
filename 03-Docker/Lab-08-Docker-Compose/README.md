@@ -160,7 +160,7 @@ docker compose ps
 
 Open [http://localhost:9000](http://localhost:9000) to increment the counter.
 
-Reset the counter with an HTTP POST request:
+Reset the counter with an HTTP POST request. POST is intentionally used because this endpoint changes stored data; it performs the same reset operation required by the lab, while avoiding a state-changing GET request.
 
 ```bash
 curl -i -X POST http://localhost:9000/reset
@@ -212,9 +212,7 @@ Visits counter has been reset to 0.
 
 ## Combined Service Status and Published Ports
 
-The screenshot below records all five Compose projects running together. It includes the published host ports and the health status where a service defines a health check.
-
-![Docker Compose projects, container status, and published ports](screenshots/compose-status-and-ports.png)
+A combined status screenshot will be added after the updated MySQL/phpMyAdmin stack is applied locally. The earlier capture is not embedded here because it shows the previous host port (`8082`) rather than the final lab mapping (`8091`).
 
 The separate `flask-app` container visible in the container list belongs to the standalone custom Flask image exercise in this lab; it is not part of the five Compose projects.
 
