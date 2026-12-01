@@ -207,7 +207,7 @@ check_disk_space >> "$LOG_FILE" 2>> "$LOG_FILE"
 
 **Current execution evidence (Ubuntu):** The screenshot below shows the installed script, a successful run, and the latest entries written to `/var/log/disk_health.log`.
 
-![Disk checker execution and log](./screenshots/disk-checker-current.webp)
+![Disk checker execution and log](./screenshots/disk-checker-current.png)
 
 ## Part 4: Task Scheduling (`cron` and `at`)
 
