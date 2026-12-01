@@ -14,7 +14,9 @@ DevOps-Labs/
 ├── README.md
 ├── 01-Linux-Administration/
 │   ├── Lab-01-Hands-on-Linux/
+│   │   └── screenshots/
 │   ├── Lab-02-Linux-Services-and-Users/
+│   │   └── screenshots/
 │   ├── Lab-03-Shell-Scripting/
 │   │   ├── scripts (six executable Bash exercises)
 │   │   └── screenshots/ (lab evidence)
@@ -24,13 +26,16 @@ DevOps-Labs/
 │   ├── Case-Study-01-Task-Automation-at-cron/
 │   │   └── screenshots/
 │   └── Case-Study-02-Firewalld-Management/
+│       └── screenshots/
 │
 ├── 02-Python-Fundamentals/
 │   └── README.md
 │
 └── 03-Docker/
     ├── Lab-07-Networking-and-Web-Apps/
+    │   └── screenshots/
     └── Lab-08-Docker-Compose/
+        ├── screenshots/
         ├── apache-mongo-compose/
         ├── adminer-compose/
         │   └── php-compose/
