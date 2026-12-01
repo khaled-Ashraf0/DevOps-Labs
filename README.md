@@ -17,7 +17,8 @@ DevOps-Labs/
 │   ├── Lab-02-Linux-Services-and-Users/
 │   │   └── screenshots/
 │   ├── Lab-03-Shell-Scripting/
-│   │   ├── scripts (six executable Bash exercises)
+│   │   ├── greeting.sh, vote_check.sh, multiply.sh
+│   │   ├── mybackup, install_pkg.sh, sysinfo.sh
 │   │   └── screenshots/ (lab evidence)
 │   ├── Lab-04-Finalizing-Linux-Administration/
 │   │   ├── scripts/disk_checker.sh
