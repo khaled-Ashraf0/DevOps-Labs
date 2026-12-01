@@ -10,7 +10,7 @@ A set of practical Bash exercises covering interactive input, validation, condit
 
 The executable scripts are stored in this directory so they can be reviewed and run directly.
 
-## Problem 1: User Input and Formatting — `greeting.sh`
+## Problem 1: User Input and Formatting — [`greeting.sh`](./greeting.sh)
 
 Prompts for a name and city, then displays a formatted greeting.
 
@@ -21,7 +21,7 @@ chmod +x greeting.sh
 
 ![Greeting script output](./greeting-output.png)
 
-## Problem 2: Conditional Statements — `vote_check.sh`
+## Problem 2: Conditional Statements — [`vote_check.sh`](./vote_check.sh)
 
 Reads an age, validates that it is a non-negative integer, and checks whether it is at least 18.
 
@@ -32,7 +32,7 @@ chmod +x vote_check.sh
 
 ![Vote check output](./vote.png)
 
-## Problem 3: Loops and File Management — `mybackup`
+## Problem 3: Loops and File Management — [`mybackup`](./mybackup)
 
 Copies every `.txt` file in the current directory to a corresponding `.txt.bak` file. The script safely handles the case where no matching text files exist.
 
@@ -45,7 +45,7 @@ Run it from a disposable test directory containing text files so the created bac
 
 ![Backup loop output](./backup-output.png)
 
-## Problem 4: Functions and Arithmetic — `multiply.sh`
+## Problem 4: Functions and Arithmetic — [`multiply.sh`](./multiply.sh)
 
 Reads two integers and passes them to a Bash function that prints their product.
 
@@ -56,7 +56,7 @@ chmod +x multiply.sh
 
 ![Multiply function output](./multiply.png)
 
-## Problem 5: Package Management — `install_pkg.sh`
+## Problem 5: Package Management — [`install_pkg.sh`](./install_pkg.sh)
 
 Installs the `tree` package using APT and reports its installed package version. This exercise is intended for Ubuntu/Debian.
 
@@ -69,7 +69,7 @@ The script uses `sudo` for package operations. Review the script before running 
 
 ![Package installation output](./install_pkg.png)
 
-## Problem 6: System Monitoring — `sysinfo.sh`
+## Problem 6: System Monitoring — [`sysinfo.sh`](./sysinfo.sh)
 
 Displays the current user, hostname, available space on the root filesystem, and system uptime.
 
@@ -81,6 +81,8 @@ chmod +x sysinfo.sh
 ![System information output](./sysinfo.png)
 
 ## Verification and Troubleshooting
+
+The screenshots are retained as evidence from the original lab run. After running the refined scripts, refresh any screenshot whose displayed output differs from the current script behavior.
 
 Check Bash syntax before execution:
 
