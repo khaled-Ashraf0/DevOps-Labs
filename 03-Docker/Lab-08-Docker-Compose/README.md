@@ -33,8 +33,6 @@ curl -I http://localhost:8085
 docker compose logs --tail=50
 ```
 
-> **Screenshot refresh:** The previous Compose configuration image predates the current Compose files. It is retained in the screenshots folder for reference, but is no longer presented as current evidence. Capture the running services and published ports using the [Screenshot Refresh Guide](../../SCREENSHOT-REFRESH.md).
-
 ## 2. PostgreSQL and Adminer
 
 **Directory:** `adminer-compose/`
