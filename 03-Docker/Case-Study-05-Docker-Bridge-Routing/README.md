@@ -39,6 +39,10 @@ Verify the network names and subnet configuration:
 docker network inspect -f '{{.Name}} | {{range .IPAM.Config}}{{.Subnet}}{{end}}' network1 network2
 ~~~
 
+**Result:** Both bridge networks were created with the expected /24 subnets.
+
+![Part 1 - Bridge network creation result](Screenshots/part-01-bridge-networks.jpg)
+
 ## Part 2: Deploy the Client Containers
 
 Create one Alpine client on each network and assign the requested static IP addresses:
@@ -49,6 +53,10 @@ docker run -d --name c02 --network network2 --cap-add NET_ADMIN --ip 172.30.0.10
 ~~~
 
 The names c01 and c02 are used for the containers called container1 and container2 in the assignment.
+
+**Result:** c01 received 172.20.0.10 on network1, and c02 received 172.30.0.10 on network2.
+
+![Part 2 - Client container addressing result](Screenshots/part-02-client-containers.jpg)
 
 ## Part 3: Deploy and Connect the Router
 
@@ -72,6 +80,10 @@ docker exec router1 ip addr show
 
 The router should have 172.20.0.254/24 on eth0 and 172.30.0.254/24 on eth1.
 
+**Result:** router1 is attached to both bridge networks, using 172.20.0.254 on network1 and 172.30.0.254 on network2.
+
+![Part 3 - Router interface addressing result](Screenshots/part-03-router-interfaces.jpg)
+
 ## Part 4: Configure Static Routes on Both Clients
 
 On c01, route the network2 subnet through the router's network1 interface:
@@ -93,6 +105,10 @@ docker exec c01 ip route
 docker exec c02 ip route
 docker exec router1 ip route
 ~~~
+
+**Result:** c01 routes network2 through 172.20.0.254, c02 routes network1 through 172.30.0.254, and router1 has connected routes for both networks.
+
+![Part 4 - Static routing result](Screenshots/part-04-static-routes.jpg)
 
 ## Part 5: Enable Forwarding and Configure Firewall Rules
 
@@ -125,6 +141,10 @@ docker exec router1 iptables -L FORWARD -n -v
 
 These rules explicitly allow routed traffic between the two lab subnets. Review the displayed FORWARD chain policy as part of the isolation check; the two ACCEPT rules alone do not prove that all other forwarded traffic is denied.
 
+**Result:** IPv4 forwarding is set to 1. The FORWARD chain shows a DROP policy and the two ACCEPT rules configured for traffic between the lab subnets.
+
+![Part 5 - Forwarding and firewall result](Screenshots/part-05-forwarding-firewall.jpg)
+
 ## Part 6: Verify Connectivity
 
 First verify that each client can reach its local router interface:
@@ -134,6 +154,10 @@ docker exec c01 ping -c 4 172.20.0.254
 docker exec c02 ping -c 4 172.30.0.254
 ~~~
 
+**Result:** Both clients reached their local router interface successfully, with 0% packet loss.
+
+![Part 6A - Client to router connectivity](Screenshots/part-06a-client-router-pings.jpg)
+
 Then test communication between the two clients in both directions:
 
 ~~~bash
@@ -141,60 +165,15 @@ docker exec c01 ping -c 4 172.30.0.10
 docker exec c02 ping -c 4 172.20.0.10
 ~~~
 
-The submitted execution log showed successful replies in both directions with 0% packet loss. The observed TTL of 63 is consistent with the packets crossing one routed hop.
+**Result:** Both clients communicated across the routed networks in both directions, with 0% packet loss. The observed TTL of 63 is consistent with packets crossing one routed hop.
 
-## Execution Evidence
-
-The screenshot below records the three running containers and their assigned IP addresses, IPv4 forwarding, client and router routing tables, FORWARD firewall policy and rules, client-to-router reachability, and successful bidirectional communication between the two client networks. All four ping tests show 0% packet loss.
-
-![Case Study 05 execution evidence](Screenshots/execution-evidence.jpg)
-
-## Verification Commands for Evidence
-
-Run the following commands after the containers and networks are up. Capture the terminal output for the Screenshots folder.
-
-### 1. Networks and IP addressing
-
-~~~bash
-docker network inspect -f '{{.Name}} | {{range .IPAM.Config}}{{.Subnet}}{{end}}' network1 network2
-docker inspect -f '{{.Name}}{{range $name, $net := .NetworkSettings.Networks}} | {{$name}}={{$net.IPAddress}}{{end}}' c01 c02 router1
-docker exec router1 ip -br addr
-~~~
-
-### 2. Forwarding, routes, and firewall
-
-~~~bash
-echo "=== IPv4 forwarding ==="
-docker exec router1 sysctl net.ipv4.ip_forward
-echo "=== c01 route table ==="
-docker exec c01 ip route
-echo "=== c02 route table ==="
-docker exec c02 ip route
-echo "=== router route table ==="
-docker exec router1 ip route
-echo "=== FORWARD firewall rules ==="
-docker exec router1 iptables -L FORWARD -n -v
-~~~
-
-### 3. Connectivity in both directions
-
-~~~bash
-echo "=== c01 to router1 ==="
-docker exec c01 ping -c 4 172.20.0.254
-echo "=== c02 to router1 ==="
-docker exec c02 ping -c 4 172.30.0.254
-echo "=== c01 to c02 through router1 ==="
-docker exec c01 ping -c 4 172.30.0.10
-echo "=== c02 to c01 through router1 ==="
-docker exec c02 ping -c 4 172.20.0.10
-~~~
+![Part 6B - Bidirectional inter-network connectivity](Screenshots/part-06b-inter-network-pings.jpg)
 
 ## Important Notes
 
 - The static routes and iptables rules configured with these commands are runtime configuration inside the containers. They are not automatically persisted if the client or router containers are removed and recreated.
 - The router container is dual-homed; neither client container is attached directly to both Docker networks.
 - The firewall rules permit forwarding between the two specified subnets. Confirm the FORWARD chain policy and any other existing rules before claiming strict isolation from all other traffic.
-- Evidence screenshots will be added to the Screenshots directory after the final verification commands are captured.
 
 ## Cleanup
 
