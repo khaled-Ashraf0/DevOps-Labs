@@ -143,6 +143,12 @@ docker exec c02 ping -c 4 172.20.0.10
 
 The submitted execution log showed successful replies in both directions with 0% packet loss. The observed TTL of 63 is consistent with the packets crossing one routed hop.
 
+## Execution Evidence
+
+The screenshot below records the three running containers and their assigned IP addresses, IPv4 forwarding, client and router routing tables, FORWARD firewall policy and rules, client-to-router reachability, and successful bidirectional communication between the two client networks. All four ping tests show 0% packet loss.
+
+![Case Study 05 execution evidence](Screenshots/execution-evidence.jpg)
+
 ## Verification Commands for Evidence
 
 Run the following commands after the containers and networks are up. Capture the terminal output for the Screenshots folder.
