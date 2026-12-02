@@ -4,6 +4,8 @@ This case study demonstrates how to route traffic between two isolated Docker br
 
 ## Topology
 
+![Docker bridge network routing topology](Screenshots/network-topology.png)
+
 | Component | Docker network | IPv4 address | Role |
 |---|---|---:|---|
 | c01 | network1 | 172.20.0.10/24 | Client A |
