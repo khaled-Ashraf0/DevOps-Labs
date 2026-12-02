@@ -139,6 +139,10 @@ These rules explicitly allow routed traffic between the two lab subnets. Review 
 
 **Result:** IPv4 forwarding is set to 1. The FORWARD chain shows a DROP policy and the two ACCEPT rules configured for traffic between the lab subnets.
 
+![Static route and firewall configuration](Screenshots/static-route-and-firewall-configuration.webp)
+
+![Routing and firewall verification](Screenshots/routing-and-firewall-verification.webp)
+
 
 ## Part 6: Verify Connectivity
 
@@ -151,6 +155,12 @@ docker exec c02 ping -c 4 172.30.0.254
 
 **Result:** Both clients reached their local router interface successfully, with 0% packet loss.
 
+![c02 to its local router interface](Screenshots/c02-to-router-connectivity.webp)
+
+
+Before the routes were configured, c01 could not reach c02; the ping test showed 100% packet loss, confirming that the two bridge networks were initially isolated.
+
+![Initial cross-network isolation check](Screenshots/initial-cross-network-isolation.webp)
 
 Then test communication between the two clients in both directions:
 
@@ -160,6 +170,10 @@ docker exec c02 ping -c 4 172.20.0.10
 ~~~
 
 **Result:** Both clients communicated across the routed networks in both directions, with 0% packet loss. The observed TTL of 63 is consistent with packets crossing one routed hop.
+
+![Successful ping from c01 to c02](Screenshots/c01-to-c02-connectivity.webp)
+
+![Successful ping from c02 to c01](Screenshots/c02-to-c01-connectivity.webp)
 
 
 ## Important Notes
