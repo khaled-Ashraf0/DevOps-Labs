@@ -24,7 +24,10 @@ DevOps-Labs/
     │   ├── index.html
     │   └── Screenshots/
     ├── Lab-07-Networking-and-Web-Apps/
-    └── Lab-08-Docker-Compose/
+    ├── Lab-08-Docker-Compose/
+    └── Case-Study-05-Docker-Bridge-Routing/
+        ├── README.md
+        └── Screenshots/
 ~~~
 
 ## Learning Progress
@@ -55,6 +58,7 @@ The module outline is available in [02-Python-Fundamentals](./02-Python-Fundamen
 - [Lab 06: Docker Part 1 – Getting Started](./03-Docker/Lab-06-Docker-Part-1) — Docker image pull and cleanup, container lifecycle, logs, exec, inspect, port mapping, file copy, and resource monitoring.
 - [Lab 07: Networking and Web Apps](./03-Docker/Lab-07-Networking-and-Web-Apps) — custom Nginx and Flask images, Dockerfiles, user-defined bridge networking, container DNS, and docker commit.
 - [Lab 08: Docker Compose](./03-Docker/Lab-08-Docker-Compose) — multi-container application stacks with Apache, MongoDB, PostgreSQL, Adminer, MySQL, phpMyAdmin, WordPress, Flask, and Redis.
+- [Advanced Docker Case Study 05: Routing Between Two Bridge Networks](./03-Docker/Case-Study-05-Docker-Bridge-Routing) — static IP addressing, a dual-homed Linux router container, IPv4 forwarding, static routes, iptables, and bidirectional connectivity tests.
 
 ## Environments & Tools
 
