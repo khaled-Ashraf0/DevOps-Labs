@@ -41,7 +41,6 @@ docker network inspect -f '{{.Name}} | {{range .IPAM.Config}}{{.Subnet}}{{end}}'
 
 **Result:** Both bridge networks were created with the expected /24 subnets.
 
-![Part 1 - Bridge network creation result](Screenshots/part-01-bridge-networks.jpg)
 
 ## Part 2: Deploy the Client Containers
 
@@ -56,7 +55,6 @@ The names c01 and c02 are used for the containers called container1 and containe
 
 **Result:** c01 received 172.20.0.10 on network1, and c02 received 172.30.0.10 on network2.
 
-![Part 2 - Client container addressing result](Screenshots/part-02-client-containers.jpg)
 
 ## Part 3: Deploy and Connect the Router
 
@@ -82,7 +80,6 @@ The router should have 172.20.0.254/24 on eth0 and 172.30.0.254/24 on eth1.
 
 **Result:** router1 is attached to both bridge networks, using 172.20.0.254 on network1 and 172.30.0.254 on network2.
 
-![Part 3 - Router interface addressing result](Screenshots/part-03-router-interfaces.jpg)
 
 ## Part 4: Configure Static Routes on Both Clients
 
@@ -108,7 +105,6 @@ docker exec router1 ip route
 
 **Result:** c01 routes network2 through 172.20.0.254, c02 routes network1 through 172.30.0.254, and router1 has connected routes for both networks.
 
-![Part 4 - Static routing result](Screenshots/part-04-static-routes.jpg)
 
 ## Part 5: Enable Forwarding and Configure Firewall Rules
 
@@ -143,7 +139,6 @@ These rules explicitly allow routed traffic between the two lab subnets. Review 
 
 **Result:** IPv4 forwarding is set to 1. The FORWARD chain shows a DROP policy and the two ACCEPT rules configured for traffic between the lab subnets.
 
-![Part 5 - Forwarding and firewall result](Screenshots/part-05-forwarding-firewall.jpg)
 
 ## Part 6: Verify Connectivity
 
@@ -156,7 +151,6 @@ docker exec c02 ping -c 4 172.30.0.254
 
 **Result:** Both clients reached their local router interface successfully, with 0% packet loss.
 
-![Part 6A - Client to router connectivity](Screenshots/part-06a-client-router-pings.jpg)
 
 Then test communication between the two clients in both directions:
 
@@ -167,7 +161,6 @@ docker exec c02 ping -c 4 172.20.0.10
 
 **Result:** Both clients communicated across the routed networks in both directions, with 0% packet loss. The observed TTL of 63 is consistent with packets crossing one routed hop.
 
-![Part 6B - Bidirectional inter-network connectivity](Screenshots/part-06b-inter-network-pings.jpg)
 
 ## Important Notes
 
